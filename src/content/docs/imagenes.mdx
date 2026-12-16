@@ -1,0 +1,111 @@
+---
+title: Descargar carátulas y vídeos
+description: Cómo conseguir carátulas, capturas, logos y vídeos con ScreenScraper o Libretro, y usarlos en ES-DE y Cocoon.
+---
+
+import { ruta } from '../../data/sistemas';
+
+Hazlo una sola vez en ES-DE y después sincroniza Cocoon, que [aprovecha las mismas imágenes](/ayn-thor-setup/cocoon/#aprovechar-los-datos-de-es-de).
+
+## Qué método elegir
+
+| | ScreenScraper | Libretro |
+|---|---|---|
+| Dónde se hace | En la consola, desde ES-DE | En un PC, con un script |
+| Cuenta | Gratuita | No hace falta |
+| Carátulas, capturas y logos | Sí | Sí |
+| Vídeos, descripciones y notas | Sí | No |
+| Arcade | Sí | No, con nuestro script |
+
+**Empieza por ScreenScraper**, que es lo más completo. Libretro va bien si no quieres crear una cuenta o para rellenar huecos.
+
+Antes de nada, pon a cada juego un nombre claro, como `Super Mario World (Europe).sfc`. En arcade, deja el nombre original del `.zip`.
+
+## Con ScreenScraper, desde ES-DE
+
+1. Crea una cuenta en [screenscraper.fr](https://www.screenscraper.fr).
+2. En ES-DE, abre **Menú principal → Escrapear** (**Scraper**, en inglés).
+3. En **Configuración de cuenta**, escribe tu usuario y tu clave, y activa **Usar esta cuenta para ScreenScraper**.
+4. En **Config. de contenido**, elige qué descargar. Los vídeos y los manuales son lo que más ocupa.
+5. En **Otras configuraciones**, elige tu región y el español como **Idioma preferido**.
+6. En **Escrapear estos sistemas**, marca **solo uno** para probar.
+7. Pulsa **Empezar**. Si acierta, repite con los demás.
+
+No cambies de aplicación mientras descarga: si ES-DE se recarga, el proceso se interrumpe.
+
+:::caution[Usa una clave que no repitas]
+ES-DE guarda la de ScreenScraper sin cifrar, en `ES-DE/settings/es_settings.xml`. No compartas ese fichero.
+:::
+
+### Si no acierta
+
+- **Faltan algunos juegos:** en **Escrapear estos juegos**, elige **Sin imagen del juego** y repite. También sirve para continuar otro día, si alcanzas el límite diario de tu cuenta.
+- **Confunde un juego con otro:** en **Otras configuraciones**, activa **Modo interactivo** para elegir tú el resultado.
+- **Solo falla uno:** selecciónalo, abre las opciones de la lista, entra en **Editar metadatos de este juego** y pulsa **Escrapear**. Puedes corregir el nombre que busca.
+- **Tienes nombres poco claros:** prueba la **Búsqueda con hashes de archivos**, que reconoce el juego por su contenido. Solo funciona con el modo interactivo apagado.
+
+## Con Libretro, desde el PC
+
+[Libretro](https://github.com/libretro-thumbnails), el proyecto de RetroArch, publica una colección abierta de carátulas, capturas, pantallas de título y logos. ES-DE no la descarga por sí solo, así que hemos preparado un script que busca cada juego y guarda las imágenes con el nombre y la carpeta que ES-DE espera.
+
+1. Instala [Python](https://www.python.org/downloads/) si no lo tienes.
+2. Descarga <a href={ruta('caratulas.py')} download>caratulas.py</a>.
+3. Conecta la microSD al PC.
+4. Abre una terminal en la carpeta del script. Indica tu carpeta de juegos, dónde guardar las imágenes y los sistemas que quieras:
+
+```powershell
+python caratulas.py G:\Roms downloaded_media snes megadrive gba
+```
+
+5. Copia el **contenido** de `downloaded_media` dentro de `ES-DE/downloaded_media`, en la memoria interna de la consola.
+6. Cierra ES-DE y vuelve a abrirlo.
+
+El script solo lee los nombres de tus juegos: no los cambia ni los envía. Puedes repetirlo cuando añadas más, porque no vuelve a descargar lo que ya está en la carpeta de salida. Los que no encuentra quedan apuntados en `sin-caratula-<sistema>.txt`.
+
+Busca primero el nombre exacto y, si no está, el mismo título en otra región. Revisa el resultado por si alguna edición no coincide.
+
+**No incluye Switch ni arcade.** Para ellos, usa ScreenScraper.
+
+### Las miniaturas de RetroArch
+
+RetroArch también las descarga en **Actualizador en línea → Actualizar miniaturas de listas**. Necesita que antes escanees los juegos para crear sus listas, y las imágenes se ven **solo dentro de RetroArch**: ES-DE y Cocoon no las usan.
+
+## Con imágenes que ya tienes
+
+ES-DE **no lee las rutas de imágenes de `gamelist.xml`** ni las que haya en la carpeta de juegos. Busca cada fichero por el nombre del juego:
+
+```text
+Roms/snes/Mi juego.sfc
+ES-DE/downloaded_media/snes/covers/Mi juego.png
+ES-DE/downloaded_media/snes/videos/Mi juego.mp4
+ES-DE/gamelists/snes/gamelist.xml
+```
+
+| Carpeta | Contenido |
+|---|---|
+| `covers` | Carátulas |
+| `screenshots` | Capturas |
+| `titlescreens` | Pantallas de título |
+| `marquees` | Logos |
+| `videos` | Vídeos |
+| `manuals` | Manuales en PDF |
+
+Si vienes de Batocera o Recalbox, tendrás que mover las imágenes a estas carpetas y los `gamelist.xml` a `ES-DE/gamelists`.
+
+Si el juego está en una subcarpeta, la imagen debe estar en una subcarpeta igual.
+
+## Crear las imágenes combinadas
+
+Las **miximages** juntan captura, logo y carátula en una sola imagen. ES-DE las crea mientras descarga. Si has copiado las imágenes a mano, créalas tú:
+
+1. En **Escrapear estos sistemas**, marca los que quieras.
+2. En ese mismo menú, abre **Configuración de miximage**.
+3. Usa el **Generador offline de miximages**.
+
+Cada juego necesita, como mínimo, una captura en `screenshots`.
+
+## Solo en Cocoon
+
+Si no usas ES-DE, Cocoon tiene su propia descarga en **Settings → Library & Data → Scrape**. LaunchBox e IGDB no piden cuenta. ScreenScraper y SteamGridDB se conectan antes en **Settings → Integrations**.
+
+Elige **Missing Basics** para completar solo lo que falta. Tienes más opciones en la [guía de Cocoon](https://cocoon-shell.com/wiki/scraping).

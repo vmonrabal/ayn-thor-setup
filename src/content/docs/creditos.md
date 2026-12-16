@@ -14,6 +14,7 @@ Esta guía no es oficial. No tiene relación con AYN, ni con los emuladores, fro
 | Logo de AYN y foto de la AYN Thor negra | [ayntec.com](https://www.ayntec.com) |
 | Iconos de los emuladores y de Obtainium | Repositorio o web oficial de cada proyecto |
 | Capturas | Hechas en nuestra AYN Thor. Los iconos de Cocoon son el paquete «Iisu interpreted», de GiuPhoenix |
+| Imágenes que descarga `caratulas.py` | [Libretro Thumbnails](https://github.com/libretro-thumbnails). Esta web no las aloja |
 | Lista de apps | [Obtainium Emulation Pack](https://github.com/RJNY/Obtainium-Emulation-Pack) (Unlicense) |
 | Letras | Unbounded y Atkinson Hyperlegible Next (SIL Open Font License) |
 

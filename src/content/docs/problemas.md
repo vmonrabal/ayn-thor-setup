@@ -49,6 +49,8 @@ Mete los discos en una subcarpeta y usa un [fichero `.m3u`](/ayn-thor-setup/carp
 
 El nombre de la imagen debe ser **idéntico** al del juego, salvo la extensión, y estar en `ES-DE/downloaded_media/<sistema>/covers`. Si cambias el nombre del juego, cambia también el de la imagen.
 
+Si nunca las has descargado, sigue los pasos de [Descargar carátulas y vídeos](/ayn-thor-setup/imagenes/).
+
 ## Los botones no responden en GameCube
 
 Dolphin puede venir sin los botones asignados. [Asígnalos en sus ajustes](/ayn-thor-setup/bios/emuladores/#asigna-los-botones).
