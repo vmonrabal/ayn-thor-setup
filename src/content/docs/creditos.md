@@ -9,6 +9,7 @@ Esta guía no es oficial. No tiene relación con AYN, ni con los emuladores, fro
 |---|---|
 | Logos de los sistemas | Tema [Linear](https://gitlab.com/es-de/emulationstation-de/-/tree/master/themes/linear-es-de) de ES-DE, con licencia MIT. © Northwestern Software AB, Leon Styhre y Weestuarty |
 | Logo de ES-DE | [Repositorio de ES-DE](https://gitlab.com/es-de/emulationstation-de) |
+| Icono de ES-DE Companion | [Repositorio de ES-DE Companion](https://github.com/RobZombie9043/es-de-companion), con licencia MIT |
 | Logo de Cocoon e imagen de la AYN Thor blanca | [cocoon-shell.com](https://cocoon-shell.com) |
 | Logo de AYN y foto de la AYN Thor negra | [ayntec.com](https://www.ayntec.com) |
 | Iconos de los emuladores y de Obtainium | Repositorio o web oficial de cada proyecto |

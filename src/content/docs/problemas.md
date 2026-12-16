@@ -53,6 +53,10 @@ El nombre de la imagen debe ser **idéntico** al del juego, salvo la extensión,
 
 Dolphin puede venir sin los botones asignados. [Asígnalos en sus ajustes](/ayn-thor-setup/bios/emuladores/#asigna-los-botones).
 
+## Los botones no responden en Wii U
+
+Cemu puede venir sin mando configurado. [Asígnalo en sus ajustes](/ayn-thor-setup/bios/emuladores/#asigna-el-mando-en-cemu).
+
 ## Los juegos de Switch se cierran al empezar
 
 Puede fallar el controlador gráfico de fábrica de la consola. En la nuestra se cerraban todos los juegos que probamos, y varios arrancan ya con **Turnip**, un controlador alternativo y gratuito:

@@ -25,7 +25,7 @@ export default defineConfig({
 					label: 'BIOS y firmware',
 					items: ['bios/general', 'bios/retroarch', 'bios/emuladores'],
 				},
-				{ label: 'Frontends', items: ['es-de', 'cocoon'] },
+				{ label: 'Frontends', items: ['es-de', 'companion', 'cocoon'] },
 				{ label: 'Juegos recomendados', slug: 'juegos' },
 				{ label: 'Ayuda', items: ['problemas', 'creditos'] },
 			],

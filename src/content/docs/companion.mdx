@@ -1,0 +1,64 @@
+---
+title: ES-DE Companion
+description: Cómo hacer que la pantalla inferior muestre el logo y la imagen del juego mientras navegas por ES-DE.
+---
+
+import Captura from '../../components/Captura.astro';
+import Ficha from '../../components/Ficha.astro';
+
+<Ficha app="companion" />
+
+ES-DE solo usa la pantalla de arriba. [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion) aprovecha la de abajo: muestra el logo de cada consola y el logo y la imagen del juego que tienes seleccionado. Es gratis, de código abierto y la hace un miembro del equipo de ES-DE.
+
+<Captura img="companion.webp" w={1280} h={1345} alt="Arriba, la lista de juegos de Saturn en ES-DE con Gex seleccionado. Abajo, el logo de Gex sobre una captura del juego" pie="Las dos pantallas de nuestra AYN Thor: ES-DE arriba y Companion abajo." />
+
+Estos pasos son para la versión 1.1.2. Las anteriores a la 1.0 funcionaban de otra forma, con scripts.
+
+## Instalarla
+
+En Obtainium, pulsa **Añadir app** y pega esta dirección:
+
+```text
+https://github.com/RobZombie9043/es-de-companion
+```
+
+## Preparar ES-DE
+
+Companion sabe lo que haces porque lee el registro de ES-DE. Para que ES-DE lo escriba, activa estas tres opciones en **Menú principal → Other settings**:
+
+- **Debug mode**
+- **Enable custom event scripts**
+- **Browsing custom events**
+
+Con ES-DE cerrado, también puedes cambiarlas a `true` en `ES-DE/settings/es_settings.xml`. Se llaman `DebugMode`, `CustomEventScripts` y `CustomEventScriptsBrowsing`.
+
+## Primer arranque
+
+1. Abre Companion **en la pantalla inferior** y dale acceso a todos los archivos.
+2. **ES-DE folder:** debe decir que ha encontrado `es_settings.xml`.
+3. **Media folder:** elige `ES-DE/downloaded_media` en la memoria interna.
+4. Muévete por ES-DE hasta que aparezca **Working!** y termina.
+
+:::caution[Si solo ves el nombre del juego]
+Revisa **Media folder**. En nuestra consola salía vacía, con el aviso «Folder not found», y aun así el asistente dejaba continuar. Se corrige en **Main Menu → Setup → Media folder**.
+
+Si la carpeta es correcta, es que ese juego no tiene imágenes. [Descárgalas con el scraper](/ayn-thor-setup/es-de/#descargar-carátulas-y-vídeos).
+:::
+
+## Abrir las dos a la vez
+
+En **Main Menu → Other Settings**, activa:
+
+- **Launch ES-DE on Companion App Start:** al abrir Companion, se abre ES-DE en la otra pantalla.
+- **Close Companion App on ES-DE Quit:** al salir de ES-DE, se cierra Companion.
+
+Así basta con abrir Companion desde la pantalla de abajo.
+
+## Con juegos de doble pantalla
+
+No estorba. Lo hemos probado con un juego de Nintendo 3DS: ocupa las dos pantallas y, al cerrarlo, vuelve Companion.
+
+## Cambiar el aspecto
+
+- **Main Menu → UI Settings** tiene el tema claro y el oscuro.
+- **Main Menu → Edit Widgets** permite añadir, mover y cambiar de tamaño lo que se muestra: carátula, descripción, vídeo y más.

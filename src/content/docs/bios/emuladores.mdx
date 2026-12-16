@@ -3,6 +3,7 @@ title: BIOS de cada emulador
 description: Dónde poner BIOS, firmware y claves en DuckStation, NetherSX2, Eden, Flycast y los demás.
 ---
 
+import Captura from '../../../components/Captura.astro';
 import Ficha from '../../../components/Ficha.astro';
 
 Los menús pueden cambiar un poco según la versión y el idioma.
@@ -78,13 +79,40 @@ Si falta alguna, Flycast muestra el error «Storage access failed» al abrir un 
 
 <Ficha app="cemu" sistemas={['wiiu']} />
 
-Solo hace falta si tus juegos están cifrados (`.wud` o `.wux`). Copia tu `keys.txt` en la carpeta de datos de Cemu:
+Las claves solo hacen falta si tus juegos están cifrados (`.wud` o `.wux`). Copia tu `keys.txt` en la carpeta de datos de Cemu:
 
 ```text
 Android/data/info.cemu.cemu/files/
 ```
 
 Los juegos `.wua` no lo necesitan.
+
+### Asigna el mando en Cemu
+
+En nuestra consola venía **sin mando configurado**: el juego arranca, pero ningún botón responde.
+
+1. En Cemu, abre **⋮ → Settings → Input settings → Controller 1**.
+2. En **Emulated controller**, elige **Wii U GamePad**.
+3. Pulsa **Setup all inputs** y elige el mando de la consola, que aparece como **Xbox Wireless Controller**. Asigna todos los botones de una vez.
+
+### El GamePad en la pantalla de abajo
+
+Con un juego abierto, haz el gesto de **volver atrás** para sacar el menú lateral:
+
+1. Activa **Show PAD**. El menú se cierra y la imagen se parte en dos.
+2. Vuelve a abrirlo y activa **External PAD screen**.
+
+Solo hay que hacerlo una vez: Cemu lo recuerda para todos los juegos.
+
+<Captura img="cemu-doble.webp" w={1280} h={1345} alt="The Wind Waker HD en las dos pantallas: la de la televisión arriba y la del GamePad abajo" pie="The Wind Waker HD en nuestra AYN Thor, con el GamePad en la pantalla de abajo." />
+
+### Qué rendimiento esperar
+
+Con los ajustes de serie y en las pantallas iniciales, *Tropical Freeze* y *New Super Mario Bros. U* van a 60 imágenes por segundo. *Mario Kart 8* se mueve entre 52 y 60 en las carreras de demostración, y *Twilight Princess HD* mantiene sus 30. *The Wind Waker HD* oscila entre 20 y 30 en la pantalla de título.
+
+*Breath of the Wild* arranca, pero en la primera escena baja a 12-14 imágenes por segundo. Así no lo recomendamos.
+
+La primera vez que sale algo nuevo puede dar tirones, porque Cemu prepara los gráficos sobre la marcha.
 
 ## Dolphin (GameCube y Wii)
 
