@@ -1,0 +1,64 @@
+---
+title: ES-DE Companion
+description: How to make the bottom screen show the game's logo and picture while you browse ES-DE.
+---
+
+import Captura from '../../../components/Captura.astro';
+import Ficha from '../../../components/Ficha.astro';
+
+<Ficha app="companion" />
+
+ES-DE only uses the top screen. [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion) puts the bottom one to use: it shows the logo of each console, and the logo and picture of the game you have selected. It is free and open source, and is made by a member of the ES-DE team.
+
+<Captura img="companion.webp" w={1280} h={1345} alt="On top, the list of Saturn games in ES-DE with Gex selected. Below, the Gex logo over a screenshot of the game" pie="Both screens of our AYN Thor: ES-DE on top and Companion below." />
+
+These steps are for version 1.1.2. Versions before 1.0 worked differently, with scripts.
+
+## Install it
+
+In Obtainium, press **Add app** and paste this address:
+
+```text
+https://github.com/RobZombie9043/es-de-companion
+```
+
+## Prepare ES-DE
+
+Companion knows what you are doing because it reads the ES-DE log. To make ES-DE write it, turn on these three options in **Main menu → Other settings**:
+
+- **Debug mode**
+- **Enable custom event scripts**
+- **Browsing custom events**
+
+With ES-DE closed, you can also set them to `true` in `ES-DE/settings/es_settings.xml`. They are called `DebugMode`, `CustomEventScripts` and `CustomEventScriptsBrowsing`.
+
+## First start
+
+1. Open Companion **on the bottom screen** and give it access to all files.
+2. **ES-DE folder:** it should say that it has found `es_settings.xml`.
+3. **Media folder:** choose `ES-DE/downloaded_media` in internal storage.
+4. Move around ES-DE until **Working!** appears, then finish.
+
+:::caution[If you only see the name of the game]
+Check **Media folder**. On our console it was empty, with the message "Folder not found", and the wizard still let us continue. You can fix it in **Main Menu → Setup → Media folder**.
+
+If the folder is correct, that game has no images. [Download them with the scraper](/ayn-thor-setup/en/imagenes/).
+:::
+
+## Open both at once
+
+In **Main Menu → Other Settings**, turn on:
+
+- **Launch ES-DE on Companion App Start:** opening Companion also opens ES-DE on the other screen.
+- **Close Companion App on ES-DE Quit:** leaving ES-DE also closes Companion.
+
+That way you only need to open Companion from the bottom screen.
+
+## With dual-screen games
+
+It does not get in the way. We tried it with a Nintendo 3DS game: the game takes both screens and, when you close it, Companion comes back.
+
+## Change how it looks
+
+- **Main Menu → UI Settings** has the light and dark themes.
+- **Main Menu → Edit Widgets** lets you add, move and resize what is shown: cover, description, video and more.

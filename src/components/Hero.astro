@@ -1,27 +1,31 @@
 ---
-import { apps, sistemas, ruta } from '../data/sistemas';
-const datos = sistemas.map((s) => ({ ...s, icono: ruta(`apps/${apps[s.app].img}`), appNombre: apps[s.app].nombre }));
+import { apps, ruta } from '../data/sistemas';
+import { otrosIdiomas, textos } from '../idiomas';
+const t = textos(Astro.currentLocale);
+const datos = t.sistemas.map((s) => ({ ...s, icono: ruta(`apps/${apps[s.app].img}`), appNombre: apps[s.app].nombre }));
 ---
 <div class="portada">
 	<div class="dentro">
 		<div class="texto">
+			{/* En pantallas estrechas, la cabecera de la portada no muestra el selector de idioma. */}
+			<p class="idiomas">{otrosIdiomas(Astro.currentLocale).map((i) => <a href={i.href} lang={i.codigo} hreflang={i.codigo}>{i.nombre}</a>)}</p>
 			<a class="ayn" href="https://www.ayntec.com/"><img src={ruta('img/ayn.webp')} alt="AYN" width="263" height="120" /></a>
-			<h1 id="_top">Thor desde cero</h1>
-			<p>Instala los emuladores, coloca las BIOS y deja ES-DE y Cocoon listos para jugar. Paso a paso y sin dar nada por sabido.</p>
+			<h1 id="_top">{t.portada.titulo}</h1>
+			<p>{t.portada.texto}</p>
 			<div class="botones">
-				<a class="principal" href={ruta('preparar/')}>Empezar desde cero</a>
-				<a href={ruta('resumen/')}>Ver el resumen rápido</a>
+				<a class="principal" href={t.pagina('preparar/')}>{t.portada.empezar}</a>
+				<a href={t.pagina('resumen/')}>{t.portada.resumen}</a>
 			</div>
 		</div>
 
 		<div class="consola">
-			<div class="pantalla arriba" id="p-arriba"><img class="foto" src={ruta('img/cocoon-arriba.webp')} alt="Cocoon en una AYN Thor, con un icono para cada consola" /></div>
+			<div class="pantalla arriba" id="p-arriba"><img class="foto" src={ruta('img/cocoon-arriba.webp')} alt={t.portada.altCocoon} /></div>
 			<div class="pantalla abajo" id="p-abajo" aria-live="polite"><img class="foto" src={ruta('img/cocoon-abajo.webp')} alt="" /></div>
-			<img class="carcasa" src={ruta('img/thor.webp')} alt="AYN Thor abierta, con sus dos pantallas" width="972" height="1137" fetchpriority="high" />
+			<img class="carcasa" src={ruta('img/thor.webp')} alt={t.portada.altThor} width="972" height="1137" fetchpriority="high" />
 		</div>
 
-		<div class="selector">
-			<h2>Elige una consola y mira qué necesita</h2>
+		<div class="selector" data-carpeta={t.carpeta} data-ver={t.portada.verJuegos}>
+			<h2>{t.portada.elige}</h2>
 			<div class="lista">
 				{datos.map((s) => (
 					<button type="button" aria-pressed="false" data-s={JSON.stringify({ id: s.id, n: s.nombre, a: s.appNombre, i: s.icono, b: s.bios })}>
@@ -37,6 +41,7 @@ const datos = sistemas.map((s) => ({ ...s, icono: ruta(`apps/${apps[s.app].img}`
 	const arriba = document.getElementById('p-arriba')!;
 	const abajo = document.getElementById('p-abajo')!;
 	const botones = document.querySelectorAll<HTMLButtonElement>('.selector button');
+	const { carpeta, ver } = document.querySelector<HTMLElement>('.selector')!.dataset;
 	const juegos = (document.querySelector('.principal') as HTMLAnchorElement).pathname.replace('preparar/', 'juegos/');
 	const el = (t: string, txt = '', cls = '') => Object.assign(document.createElement(t), { textContent: txt, className: cls });
 	botones.forEach((b) =>
@@ -48,8 +53,8 @@ const datos = sistemas.map((s) => ({ ...s, icono: ruta(`apps/${apps[s.app].img}`
 			const cab = el('p', '', 'emu');
 			cab.append(Object.assign(el('img') as HTMLImageElement, { src: s.i, alt: '' }), el('strong', s.a));
 			const dl = el('dl');
-			dl.append(el('dt', 'Carpeta'), el('dd', `Roms/${s.id}`), el('dt', 'BIOS'), el('dd', s.b));
-			const a = Object.assign(el('a', 'Ver juegos') as HTMLAnchorElement, { href: `${juegos}#${s.id}` });
+			dl.append(el('dt', carpeta), el('dd', `Roms/${s.id}`), el('dt', 'BIOS'), el('dd', s.b));
+			const a = Object.assign(el('a', ver) as HTMLAnchorElement, { href: `${juegos}#${s.id}` });
 			abajo.replaceChildren(cab, dl, a);
 		}),
 	);
@@ -63,6 +68,9 @@ const datos = sistemas.map((s) => ({ ...s, icono: ruta(`apps/${apps[s.app].img}`
 	.ayn img { height: 2.6rem; width: auto; filter: brightness(0) invert(1); }
 	h1 { font: 700 clamp(2.1rem, 4.6vw, 3.5rem) / 1.05 var(--fuente-titulo); letter-spacing: -0.03em; color: #fff; margin: 0.75rem 0 1rem; text-wrap: balance; }
 	.texto p { font-size: 1.15rem; line-height: 1.5; max-width: 34rem; color: #ccd4f2; margin: 0; }
+	.texto .idiomas { display: none; float: right; font-size: 1rem; }
+	.idiomas a { color: #fff; font-weight: 600; text-underline-offset: 0.25em; padding: 0.6rem 0 0.6rem 1rem; }
+	@media (max-width: 50rem) { .texto .idiomas { display: block; } }
 	.botones { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 1.5rem; }
 	.botones a { color: #fff; font-weight: 600; text-underline-offset: 0.25em; }
 	.botones .principal { background: #ff9b52; color: #1b1030; padding: 0.75rem 1.4rem; border-radius: 99px; text-decoration: none; }

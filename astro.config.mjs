@@ -1,6 +1,22 @@
 // @ts-check
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+
+// Cada fichero de src/idiomas es un idioma de la web. El español va en la raíz
+// y los demás en su carpeta, con los mismos nombres de página: /en/resumen/.
+const carpeta = new URL('./src/idiomas/', import.meta.url);
+const idiomas = Object.fromEntries(
+	readdirSync(carpeta)
+		.filter((f) => f.endsWith('.json'))
+		.map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, carpeta), 'utf8'))]),
+);
+const { es, ...otros } = idiomas;
+/** @param {string} clave */
+const menu = (clave) => ({
+	label: es.menu[clave],
+	translations: Object.fromEntries(Object.entries(otros).map(([lang, t]) => [lang, t.menu[clave]])),
+});
 
 export default defineConfig({
 	site: 'https://vmonrabal.github.io',
@@ -8,26 +24,22 @@ export default defineConfig({
 	devToolbar: { enabled: false },
 	integrations: [
 		starlight({
-			title: 'AYN Thor desde cero',
-			description: 'Guía en español para poner a punto una AYN Thor: Obtainium, emuladores, BIOS, ES-DE y Cocoon.',
-			locales: { root: { label: 'Español', lang: 'es' } },
+			title: Object.fromEntries(Object.entries(idiomas).map(([lang, t]) => [lang, t.titulo])),
+			locales: {
+				root: { label: es.idioma, lang: 'es' },
+				...Object.fromEntries(Object.entries(otros).map(([lang, t]) => [lang, { label: t.idioma, lang }])),
+			},
 			logo: { src: './public/favicon.svg' },
 			components: { Hero: './src/components/Hero.astro' },
 			customCss: ['@fontsource-variable/unbounded', '@fontsource-variable/atkinson-hyperlegible-next', './src/styles/custom.css'],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vmonrabal/ayn-thor-setup' }],
 			sidebar: [
-				{ label: 'Resumen rápido', slug: 'resumen' },
-				{
-					label: 'Paso a paso',
-					items: ['preparar', 'obtainium', 'carpetas'],
-				},
-				{
-					label: 'BIOS y firmware',
-					items: ['bios/general', 'bios/retroarch', 'bios/emuladores'],
-				},
+				{ ...menu('resumen'), slug: 'resumen' },
+				{ ...menu('pasos'), items: ['preparar', 'obtainium', 'carpetas'] },
+				{ ...menu('bios'), items: ['bios/general', 'bios/retroarch', 'bios/emuladores'] },
 				{ label: 'Frontends', items: ['es-de', 'imagenes', 'companion', 'cocoon'] },
-				{ label: 'Juegos recomendados', slug: 'juegos' },
-				{ label: 'Ayuda', items: ['problemas', 'creditos'] },
+				{ ...menu('juegos'), slug: 'juegos' },
+				{ ...menu('ayuda'), items: ['problemas', 'creditos'] },
 			],
 		}),
 	],

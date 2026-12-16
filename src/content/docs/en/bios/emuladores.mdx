@@ -1,0 +1,161 @@
+---
+title: BIOS files for each emulator
+description: Where to put BIOS files, firmware and keys in DuckStation, NetherSX2, Eden, Flycast and the rest.
+---
+
+import Captura from '../../../../components/Captura.astro';
+import Ficha from '../../../../components/Ficha.astro';
+
+Menus may change slightly depending on the version and the language.
+
+Open each app once before copying anything, so that it creates its folders.
+
+## DuckStation (PlayStation)
+
+<Ficha app="duckstation" sistemas={['psx']} />
+
+Open **Settings → BIOS**, find the BIOS folder and choose `BIOS/duckstation`. It uses the same `scph5500`, `scph5501` and `scph5502` files as [RetroArch](/ayn-thor-setup/en/bios/retroarch/). Leave the region on automatic.
+
+## NetherSX2 (PlayStation 2)
+
+<Ficha app="nethersx2" sistemas={['ps2']} />
+
+The setup wizard asks for the BIOS. You can also go to **Settings → BIOS** and import it. You need the `.bin` file from your console. If you have the `.nvm` and `.mec` files that go with it, keep them together and with the same name.
+
+## Eden (Switch)
+
+<Ficha app="eden" sistemas={['switch']} />
+
+Keys and firmware must come from **your own console**. Install them in this order, from Eden's settings:
+
+1. `prod.keys`.
+2. The firmware.
+3. Close Eden and open it again.
+
+The keys must be from the **same version as the firmware, or later**. An old key does not open newer firmware.
+
+If games close as soon as they start, see [how to change the graphics driver](/ayn-thor-setup/en/problemas/#switch-games-close-at-the-start).
+
+## Vita3K (PS Vita)
+
+<Ficha app="vita3k" sistemas={['psvita']} />
+
+The first time you open it, it asks for two packages. Install them in this order:
+
+1. The firmware, `PSVUPDAT.PUP`.
+2. The font package, `PSP2UPDAT.PUP`.
+
+Sony publishes the PS Vita firmware on its official support site.
+
+## Flycast (Dreamcast, Naomi, Atomiswave)
+
+<Ficha app="flycast" sistemas={['dreamcast', 'naomi', 'naomi2', 'atomiswave']} />
+
+1. Copy the files to `BIOS/flycast` on the microSD card.
+2. In Flycast's settings, find **Custom Paths → BIOS Folders** and add that folder.
+3. Close the settings with **Done** so that they are saved.
+
+| File | What it is for |
+|---|---|
+| `dc_boot.bin`, `dc_flash.bin` | Dreamcast |
+| `naomi.zip` | Naomi |
+| `naomi2.zip` | Naomi 2 |
+| `awbios.zip` | Atomiswave |
+
+They go **directly in the folder**, without the `dc` subfolder that RetroArch uses. Flycast reads them from there every time, so do not delete them from the card.
+
+### Access to each game folder
+
+To open games from ES-DE, access to `Roms` is not enough for Flycast. In **Settings → General → Content Location**, add the ones you use, one by one:
+
+- `Roms/dreamcast`
+- `Roms/naomi`
+- `Roms/naomi2`
+- `Roms/atomiswave`
+
+If one is missing, Flycast shows the error "Storage access failed" when you open a game from ES-DE.
+
+## Cemu (Wii U)
+
+<Ficha app="cemu" sistemas={['wiiu']} />
+
+You only need keys if your games are encrypted (`.wud` or `.wux`). Copy your `keys.txt` to Cemu's data folder:
+
+```text
+Android/data/info.cemu.cemu/files/
+```
+
+`.wua` games do not need it.
+
+### Set up the controller in Cemu
+
+On our console it came **with no controller configured**: the game starts, but no button responds.
+
+1. In Cemu, open **⋮ → Settings → Input settings → Controller 1**.
+2. In **Emulated controller**, choose **Wii U GamePad**.
+3. Press **Setup all inputs** and choose the console's controller, which appears as **Xbox Wireless Controller**. It maps every button at once.
+
+### The GamePad on the bottom screen
+
+With a game open, use the **back** gesture to bring up the side menu:
+
+1. Turn on **Show PAD**. The menu closes and the picture splits in two.
+2. Open it again and turn on **External PAD screen**.
+
+You only need to do this once: Cemu remembers it for every game.
+
+<Captura img="cemu-doble.webp" w={1280} h={1345} alt="The Wind Waker HD on both screens: the TV picture on top and the GamePad below" pie="The Wind Waker HD on our AYN Thor, with the GamePad on the bottom screen." />
+
+### What performance to expect
+
+With default settings and on the opening screens, *Tropical Freeze* and *New Super Mario Bros. U* run at 60 frames per second. *Mario Kart 8* stays between 52 and 60 in the demo races, and *Twilight Princess HD* holds its 30. *The Wind Waker HD* moves between 20 and 30 on the title screen.
+
+*Breath of the Wild* starts. In the first scene, with default settings and freshly installed, we saw it at 12-14 frames per second. We have not tried to optimise it, so it may run better with other settings.
+
+The first time something new appears there may be stutters, because Cemu prepares the graphics as it goes.
+
+## Dolphin (GameCube and Wii)
+
+<Ficha app="dolphin" sistemas={['gc', 'wii', 'triforce']} />
+
+No BIOS needed. The `IPL.bin` file is only there to show the GameCube start-up animation. If you want it, it goes in the folder for its region (`EUR`, `USA` or `JAP`):
+
+```text
+Android/data/org.dolphinemu.dolphinemu/files/GC/EUR/IPL.bin
+```
+
+### Virtua Striker 4 and other Triforce arcade games
+
+Dolphin also opens Triforce games. If *Virtua Striker 4 Ver. 2006* warns that the firmware does not meet the requirements, it needs `segaboot.gcm`. You can take it from your own copy: it is the file `firm/segaboot.img01` on the disc, under another name.
+
+```text
+Android/data/org.dolphinemu.dolphinemu/files/Triforce/segaboot.gcm
+```
+
+Map the **coin**, **Service** and **Test** buttons too. The first time, open the Test menu, choose **Enter Game Test → System Update**, exit, and calibrate the stick when asked.
+
+### Map the buttons
+
+On our console, Dolphin came **with no physical buttons mapped** for GameCube. Before playing, open its GameCube controller settings and map the buttons, the D-pad, the sticks and the triggers.
+
+## WatermelonDS (Nintendo DS)
+
+<Ficha app="watermelonds" sistemas={['nds']} />
+
+Optional: it includes its own BIOS, which is enough for most games. To use the original, turn on **Use custom BIOS and firmware** in **Settings → System** and choose the folder with `bios7.bin`, `bios9.bin` and `firmware.bin`. Do not delete it afterwards: it is read from there.
+
+## Azahar (Nintendo 3DS)
+
+<Ficha app="azahar" sistemas={['n3ds']} />
+
+No BIOS needed, but **games must be decrypted**. Azahar does not open encrypted ones.
+
+## PPSSPP (PSP)
+
+<Ficha app="ppsspp" sistemas={['psp']} />
+
+It needs nothing. When you give it access to your game folder, use the **Browse** button. Otherwise, ES-DE will not be able to open the games.
+
+## I cannot open Android/data
+
+Recent versions of Android hide that folder from file managers. Try connecting the console to the PC by USB, in file transfer mode, and copying from Windows Explorer.

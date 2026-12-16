@@ -1,0 +1,31 @@
+---
+title: Quick summary
+description: The whole setup on one page, for those who already know their way around.
+---
+
+import App from '../../../components/App.astro';
+
+1. **Apps:** install [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) and import [this file](/ayn-thor-setup/ayn-thor-obtainium.json). ES-DE is installed [separately](/ayn-thor-setup/en/obtainium/#install-es-de).
+2. **microSD:** create `Roms/` and `BIOS/`. Inside `Roms/`, one folder per system with its [exact name](/ayn-thor-setup/en/carpetas/#folder-names).
+3. **Internal storage:** leave `ES-DE/` at the root, where the app suggests.
+4. **BIOS:** point each emulator to its folder. Dolphin and Cemu expect the files in their data folder. Eden and Vita3K install them from a menu.
+5. **Open a game from each emulator** before touching the frontends. That way you know the emulator works. In Dolphin and [Cemu](/ayn-thor-setup/en/bios/emuladores/#set-up-the-controller-in-cemu), map the buttons first. In Flycast, [grant access to each folder](/ayn-thor-setup/en/bios/emuladores/#access-to-each-game-folder).
+6. **ES-DE:** choose `Roms` on the SD card and set the [default emulators](/ayn-thor-setup/en/es-de/#choose-the-emulator-for-each-system). Then [download the artwork](/ayn-thor-setup/en/imagenes/).
+7. **ES-DE Companion:** optional. It [shows the selected game](/ayn-thor-setup/en/companion/) on the bottom screen.
+8. **Cocoon:** choose the same `Roms` folder, connect the ES-DE data and add any missing systems by hand.
+
+## What each emulator needs
+
+| Emulator | System | BIOS or firmware? |
+|---|---|---|
+| <App id="retroarch" /> | Classic consoles and arcade | Depends on the core |
+| <App id="duckstation" /> | PlayStation | Yes |
+| <App id="nethersx2" /> | PlayStation 2 | Yes |
+| <App id="eden" /> | Switch | Yes: keys and firmware |
+| <App id="vita3k" /> | PS Vita | Yes: firmware |
+| <App id="cemu" /> | Wii U | Keys, if your games are encrypted |
+| <App id="flycast" /> | Dreamcast, Naomi, Atomiswave | Recommended for Dreamcast; required for arcade |
+| <App id="watermelonds" /> | Nintendo DS | Optional |
+| <App id="dolphin" /> | GameCube and Wii | Optional |
+| <App id="azahar" /> | Nintendo 3DS | No, but games must be decrypted |
+| <App id="ppsspp" /> | PSP | No |

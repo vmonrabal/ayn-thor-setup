@@ -1,0 +1,83 @@
+---
+title: Organise the folders
+description: What goes on the microSD card, what stays in internal storage and what each folder is called.
+---
+
+import Tabla from '../../../components/Tabla.astro';
+
+## Where everything goes
+
+```text
+microSD
+├── Roms/
+│   ├── psx/
+│   ├── ps2/
+│   ├── n3ds/
+│   └── …            one folder per system
+└── BIOS/
+    ├── retroarch/system/
+    ├── duckstation/
+    ├── nethersx2/
+    ├── flycast/
+    └── …            one folder per emulator
+
+Internal storage
+└── ES-DE/
+    ├── downloaded_media/   covers, videos and logos
+    ├── gamelists/          names, dates and favourites
+    └── settings/
+```
+
+Games take up a lot of space and are fine on the card. ES-DE data is made of thousands of small files, which usually load faster from internal storage. It is also the folder ES-DE suggests by default.
+
+## Folder names
+
+ES-DE and Cocoon recognise the system **by the name of the folder**. If it does not match, the games do not show up. Most names work in both:
+
+<Tabla tipo="carpetas" />
+
+Famicom Disk System games go in `fds`, and Model 2 games in `model2`.
+
+### Names that change in Cocoon
+
+| Folder in ES-DE | In Cocoon |
+|---|---|
+| `megadrive` | Matched with `genesis` when syncing |
+| `cps` | Matched with `cps1` when syncing |
+| `megacd` | Matched with `segacd` when syncing |
+| `naomi2`, `triforce`, `model2`, `model3` | Not shown. Open them from ES-DE |
+
+Cocoon matches them when you [import the ES-DE data](/ayn-thor-setup/en/cocoon/#use-the-es-de-data), according to its [2.02 release notes](https://github.com/inssekt/CocoonFE/releases/tag/beta-2.02). There is no need to rename `megadrive`, `megacd` or `cps`. On our Thor, Mega Drive and the CPS systems show up with their icons. If a system is still missing, you can [add it by hand](/ayn-thor-setup/en/cocoon/#add-folders-it-does-not-recognise).
+
+:::caution[The names that cause most confusion]
+It is `n3ds`, not `3ds`, and `gc`, not `gamecube`.
+:::
+
+## Game formats
+
+| System | Keep in mind |
+|---|---|
+| PlayStation | `.chd` takes up less space and avoids loose `.bin` files |
+| Nintendo 3DS | **Decrypted** `.3ds` or `.cci` files. ES-DE does not show `.cia` files |
+| Wii U | `.wua` needs no keys; `.wud` and `.wux` do |
+| Arcade | Do not unzip or rename the `.zip` files |
+| PS Vita | Installed inside Vita3K. ES-DE uses one `.psvita` file per game, with its Title ID inside |
+
+### Games with several discs
+
+Keep the discs in a subfolder and create a `.m3u` text file next to it, with one path per line:
+
+```text
+Roms/psx/
+├── My game.m3u
+└── My game/
+    ├── My game (Disc 1).chd
+    └── My game (Disc 2).chd
+```
+
+```text title="My game.m3u"
+My game/My game (Disc 1).chd
+My game/My game (Disc 2).chd
+```
+
+List only the discs. If you add `.sbi` or `.ccd` files, the list may fail.

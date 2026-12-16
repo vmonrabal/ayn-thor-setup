@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Descarga las imágenes de Libretro con los nombres y carpetas que espera ES-DE.
+Downloads Libretro artwork with the names and folders that ES-DE expects.
 
 Uso:  python caratulas.py CARPETA_ROMS CARPETA_MEDIOS sistema [sistema ...]
 Ej.:  python caratulas.py G:\\Roms downloaded_media snes megadrive gba
 
 Solo lee los nombres de tus juegos: no los modifica ni los envía.
 No reemplaza las imágenes que ya existan. Necesita Python 3.8 o posterior.
+
+Usage:    python caratulas.py ROMS_FOLDER MEDIA_FOLDER system [system ...]
+Example:  python caratulas.py G:\\Roms downloaded_media snes megadrive gba
+
+It only reads the names of your games: it does not change or send them.
+Existing images are kept. Needs Python 3.8 or later. Messages are in Spanish
+if your computer is in Spanish, and in English otherwise.
 """
-import json, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import json, locale, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,6 +36,18 @@ TIPOS = {'Named_Boxarts': 'covers', 'Named_Snaps': 'screenshots', 'Named_Titles'
 NO_JUEGO = set('.txt .xml .json .nfo .pdf .png .jpg .jpeg .webp .gif .mp4 .sav .srm .state .sbi .ccd .sub .img .db .dat .ini .cfg .bak'.split())
 REGIONES = ['europe', 'spain', 'world', 'usa', 'japan']
 MALAS = re.compile(r'\b(beta|proto|demo|sample|hack|pirate|unl|aftermarket|kiosk)\b', re.I)
+
+
+def en_espanol():
+    try:
+        locale.setlocale(locale.LC_ALL, '')
+        idioma = locale.setlocale(locale.LC_CTYPE)
+    except locale.Error:
+        return False
+    return idioma.lower().startswith(('es', 'spanish'))
+
+
+ES = en_espanol()
 
 
 def pedir(url):
@@ -90,14 +110,14 @@ def juegos(carpeta):
 
 def sistema(roms, medios, s):
     if s not in REPOS:
-        return print(f'{s}: este sistema no está incluido. Usa ScreenScraper.')
+        return print(f'{s}: este sistema no está incluido. Usa ScreenScraper.' if ES else f'{s}: this system is not included. Use ScreenScraper.')
     if not (roms / s).is_dir():
-        return print(f'{s}: no existe la carpeta {roms / s}')
+        return print(f'{s}: no existe la carpeta {roms / s}' if ES else f'{s}: there is no folder {roms / s}')
     lista = juegos(roms / s)
-    print(f'{s}: {len(lista)} juegos. Buscando imágenes...')
+    print(f'{s}: {len(lista)} juegos. Buscando imágenes...' if ES else f'{s}: {len(lista)} games. Looking for images...')
     arbol = json.loads(pedir(f'https://api.github.com/repos/libretro-thumbnails/{REPOS[s]}/git/trees/HEAD?recursive=1'))
     if arbol.get('truncated'):
-        print('  Aviso: GitHub no ha dado la lista completa; pueden faltar imágenes.')
+        print('  Aviso: GitHub no ha dado la lista completa; pueden faltar imágenes.' if ES else '  Warning: GitHub did not return the full list; some images may be missing.')
     enlaces = {x['path'] for x in arbol['tree'] if x['mode'] == '120000'}
     tareas, sin = [], set()
     for origen, destino in TIPOS.items():
@@ -138,10 +158,12 @@ def sistema(roms, medios, s):
             return False
     with ThreadPoolExecutor(8) as grupo:
         bien = sum(grupo.map(bajar, tareas))
-    print(f'  {bien} imágenes descargadas, {len(tareas) - bien} con error, {len(sin)} juegos sin carátula.')
+    mal = len(tareas) - bien
+    print(f'  {bien} imágenes descargadas, {mal} con error, {len(sin)} juegos sin carátula.' if ES
+          else f'  {bien} images downloaded, {mal} failed, {len(sin)} games without a cover.')
     if sin:
         medios.mkdir(parents=True, exist_ok=True)
-        (medios / f'sin-caratula-{s}.txt').write_text('\n'.join(sorted(sin)) + '\n', encoding='utf-8')
+        (medios / f"{'sin-caratula' if ES else 'no-cover'}-{s}.txt").write_text('\n'.join(sorted(sin)) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
@@ -151,4 +173,5 @@ if __name__ == '__main__':
         try:
             sistema(Path(sys.argv[1]), Path(sys.argv[2]), nombre)
         except OSError as e:
-            print(f'{nombre}: no se ha podido completar ({e}). Vuelve a ejecutarlo: sigue donde lo dejó.')
+            print(f'{nombre}: no se ha podido completar ({e}). Vuelve a ejecutarlo: sigue donde lo dejó.' if ES
+                  else f'{nombre}: could not finish ({e}). Run it again: it continues where it stopped.')

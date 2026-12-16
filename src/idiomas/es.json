@@ -1,0 +1,27 @@
+{
+	"idioma": "Español",
+	"titulo": "AYN Thor desde cero",
+	"menu": {
+		"resumen": "Resumen rápido",
+		"pasos": "Paso a paso",
+		"bios": "BIOS y firmware",
+		"juegos": "Juegos recomendados",
+		"ayuda": "Ayuda"
+	},
+	"iconoDe": "Icono de {app}",
+	"probado": "Probado",
+	"sistema": "Sistema",
+	"carpeta": "Carpeta",
+	"seAbreCon": "Se abre con",
+	"elige": "Elige",
+	"portada": {
+		"titulo": "Thor desde cero",
+		"texto": "Instala los emuladores, coloca las BIOS y deja ES-DE y Cocoon listos para jugar. Paso a paso y sin dar nada por sabido.",
+		"empezar": "Empezar desde cero",
+		"resumen": "Ver el resumen rápido",
+		"altCocoon": "Cocoon en una AYN Thor, con un icono para cada consola",
+		"altThor": "AYN Thor abierta, con sus dos pantallas",
+		"elige": "Elige una consola y mira qué necesita",
+		"verJuegos": "Ver juegos"
+	}
+}

@@ -1,0 +1,70 @@
+---
+title: Set up Cocoon
+description: Library, folders it does not recognise, ES-DE data and dual screen.
+---
+
+import Captura from '../../../components/Captura.astro';
+import Ficha from '../../../components/Ficha.astro';
+
+<Ficha app="cocoon" />
+
+[Cocoon](https://cocoon-shell.com/wiki/getting-started) is an Android home screen made for gaming, with **dual-screen** support. It is in beta, so menus may change.
+
+<Captura img="cocoon-arriba.webp" w={1280} h={720} alt="Cocoon home screen with an illustrated icon for each console" pie="Cocoon on our AYN Thor, with the Iisu interpreted icons." />
+
+## ES-DE or Cocoon?
+
+You can use both with the same games. The [ES-DE data also works in Cocoon](#use-the-es-de-data), so you only need to download the images once.
+
+## First start
+
+1. Choose a language and decide whether it will be your home screen.
+2. Choose a folder for its data. Use one of its own, such as `Cocoon` in internal storage, and not the ES-DE one.
+3. Choose which screen is the main one.
+4. Choose **Smart Folders** to group games by console.
+5. Select `Roms` on the microSD card and scan for games.
+
+## Add folders it does not recognise
+
+Cocoon supports fewer systems than ES-DE. First [connect the ES-DE data](#use-the-es-de-data), because that matches folders such as `megadrive` and `cps`. If one is still missing:
+
+1. Go to **Settings → Library & Data → Platforms**.
+2. Press **Add Platform** and choose the equivalent console. For example, Mega Drive is Sega Genesis.
+3. Select your folder and the emulator.
+4. Use **Settings → Library & Data → Rescan Games**.
+
+Turn on **Scan Subfolders** only if the games are inside subfolders.
+
+## Choose the emulator
+
+In **Settings → Library & Data → Platforms**, open the console and change **Default Player**. For a single game, press **Y → Edit** and change **Player**.
+
+## Use the ES-DE data
+
+1. Go to **Settings → Library & Data → ES-DE Integration**.
+2. Select the `ES-DE` folder in internal storage.
+3. **Check the matched consoles**, especially those with different names.
+4. Decide which data takes priority, from ES-DE or from Cocoon.
+5. Start the sync.
+
+It imports titles, descriptions, covers, screenshots, logos and videos. You can turn on the check at start-up so that it picks up changes.
+
+## Change the console icons
+
+The default icons are folders that look very much alike. You can use each console's logo instead:
+
+1. On the Cocoon home screen, open **Pods → Silk**, its theme store.
+2. Download a **Smart Folders** pack. We use **Iisu interpreted**, which includes icons, logos and backgrounds.
+3. Go to **Settings → Look & feel → Themes**.
+4. Choose the pack in **Smart folder icons**, **Smart folder logos** and **Smart folder heroes**. They are three separate settings.
+
+<Captura img="cocoon-temas.webp" w={1280} h={720} alt="Themes settings in Cocoon, with Smart folder icons, logos and heroes set to Iisu interpreted" pie="The three settings, with the pack already chosen." />
+
+On the same screen you can choose the light, dark or OLED theme, which is pure black.
+
+## Dual screen
+
+- **Screens the wrong way round:** **Settings → System & Advance → Reverse Display Roles**.
+- **Choose where a game opens:** press **Y → Launch** for one time only, or **Y → Edit** to save it.
+
+There is more on [Cocoon's dual-screen page](https://cocoon-shell.com/wiki/dual-screen).

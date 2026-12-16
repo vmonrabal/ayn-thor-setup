@@ -1,4 +1,5 @@
 // Única fuente de datos para la portada, las tablas y la página de juegos.
+// Aquí va en español. Si añades un sistema, traduce su nota en src/idiomas/ (la web no compila si falta).
 export const apps = {
 	retroarch: { nombre: 'RetroArch', img: 'retroarch.webp' },
 	duckstation: { nombre: 'DuckStation', img: 'duckstation.webp' },

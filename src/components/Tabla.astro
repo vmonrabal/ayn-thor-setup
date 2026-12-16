@@ -1,14 +1,15 @@
 ---
 import App from './App.astro';
 import Sis from './Sis.astro';
-import { sistemas } from '../data/sistemas';
+import { textos } from '../idiomas';
 interface Props { tipo: 'carpetas' | 'cores' | 'esde' }
 const { tipo } = Astro.props;
-const filas = sistemas.filter((s) => tipo === 'carpetas' || (tipo === 'cores' ? s.core : s.esde));
-const cab = { carpetas: ['Carpeta', 'Se abre con'], cores: ['Core'], esde: ['Carpeta', 'Elige'] }[tipo];
+const t = textos(Astro.currentLocale);
+const filas = t.sistemas.filter((s) => tipo === 'carpetas' || (tipo === 'cores' ? s.core : s.esde));
+const cab = { carpetas: [t.carpeta, t.seAbreCon], cores: ['Core'], esde: [t.carpeta, t.elige] }[tipo];
 ---
 <table class="tabla-sistemas">
-	<thead><tr><th>Sistema</th>{cab.map((c) => <th>{c}</th>)}</tr></thead>
+	<thead><tr><th>{t.sistema}</th>{cab.map((c) => <th>{c}</th>)}</tr></thead>
 	<tbody>
 		{filas.map((s) => (
 			<tr>

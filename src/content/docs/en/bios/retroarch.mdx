@@ -1,0 +1,64 @@
+---
+title: RetroArch BIOS files
+description: Folder, name and MD5 of each BIOS file used by the cores.
+---
+
+import Ficha from '../../../../components/Ficha.astro';
+import Sis from '../../../../components/Sis.astro';
+
+<Ficha app="retroarch" />
+
+RetroArch looks for every BIOS file in a single folder, called `system`.
+
+1. Copy the files to `BIOS/retroarch/system` on the microSD card.
+2. In RetroArch, go to **Settings → Directory → System/BIOS** and choose that folder.
+3. Go back to the main menu and use **Configuration File → Save Current Configuration**.
+
+## Structure
+
+```text
+system/
+├── scph5500.bin, scph5501.bin, scph5502.bin
+├── bios_CD_E.bin, bios_CD_J.bin, bios_CD_U.bin
+├── gba_bios.bin …
+├── dc/          Dreamcast, Naomi and Atomiswave
+└── fbneo/       arcade BIOS files
+```
+
+## Most common files
+
+| System | File | MD5 |
+|---|---|---|
+| <Sis id="psx" nombre="PlayStation, Japan" /> | `scph5500.bin` | `8dd7d5296a650fac7319bce665a6a53c` |
+| <Sis id="psx" nombre="PlayStation, USA" /> | `scph5501.bin` | `490f666e1afb15b7362b406ed1cea246` |
+| <Sis id="psx" nombre="PlayStation, Europe" /> | `scph5502.bin` | `32736f17079d0b2b7024407c39bd3050` |
+| <Sis id="segacd" nombre="Mega-CD, Europe" /> | `bios_CD_E.bin` | `e66fa1dc5820d254611fdcdba0662372` |
+| <Sis id="segacd" nombre="Mega-CD, Japan" /> | `bios_CD_J.bin` | `278a9397d192149e84e820ac621a8edd` |
+| <Sis id="segacd" nombre="Sega CD, USA" /> | `bios_CD_U.bin` | `2efd74e3232ff260e371b99f84024f7f` |
+| <Sis id="saturn" nombre="Saturn, Japan" /> | `sega_101.bin` | `85ec9ca47d8f6807718151cbcca8b964` |
+| <Sis id="saturn" nombre="Saturn, USA and Europe" /> | `mpr-17933.bin` | `3240872c70984b6cbfda1586cab68dbe` |
+| <Sis id="pcengine" nombre="PC Engine CD" /> | `syscard3.pce` | `38179df8f4ac870017db21ebcbf53114` |
+| <Sis id="gba" nombre="Game Boy Advance (optional)" /> | `gba_bios.bin` | `a860e8c0b6d573d191e4ec7db1b1e4f6` |
+| <Sis id="nds" nombre="Nintendo DS (optional)" /> | `bios7.bin` | `df692a80a5b1bc90728bc3dfc76cd948` |
+| <Sis id="nds" nombre="Nintendo DS (optional)" /> | `bios9.bin` | `a392174eb3e572fed6447e956bde4b25` |
+| <Sis id="dreamcast" /> | `dc/dc_boot.bin` | `e10c53c2f8b90bab96ead2d368858623` |
+
+NES, Super Nintendo, Mega Drive, Master System, Game Gear, Game Boy and Nintendo 64 work without a BIOS. `dc_flash.bin` and `firmware.bin` (DS) store console settings, so their MD5 is different on each one.
+
+The [Libretro documentation](https://docs.libretro.com/library/bios/) has the full list by core.
+
+## Arcade
+
+Arcade BIOS files are `.zip` files shared by several games:
+
+| File | What it is for |
+|---|---|
+| `neogeo.zip` | Neo Geo |
+| `pgm.zip` | PolyGame Master |
+| `skns.zip` | Super Kaneko Nova System |
+| `qsound.zip` | CPS1 and CPS2 sound |
+| `decocass.zip` | DECO Cassette |
+
+- You can put them in `system/fbneo` or **next to the games**, for example `neogeo.zip` inside `Roms/neogeo`.
+- There is no single MD5, because the contents of the `.zip` change with each version of the emulator.
+- Games and BIOS files must match the version of the core. A game prepared for an old MAME may not start in MAME - Current.

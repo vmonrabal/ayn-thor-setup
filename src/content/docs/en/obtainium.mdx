@@ -1,0 +1,63 @@
+---
+title: Install the apps with Obtainium
+description: How to install and update the emulators from their source.
+---
+
+import App from '../../../components/App.astro';
+import Ficha from '../../../components/Ficha.astro';
+import Tabla from '../../../components/Tabla.astro';
+
+<Ficha app="obtainium" />
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight from their authors' pages and tells you when there is a new version. Many emulators are not on Google Play, or have an old version there.
+
+## Install Obtainium
+
+1. On the console, open the [latest version of Obtainium](https://github.com/ImranR98/Obtainium/releases/latest).
+2. Download `app-release.apk`.
+3. Open it and allow the installation when Android asks.
+
+## Import the list of apps
+
+1. On the console, download <a href="/ayn-thor-setup/ayn-thor-obtainium.json" download>ayn-thor-obtainium.json</a>.
+2. In Obtainium, go to **Import/Export → Obtainium Import** and choose the file.
+3. Go back to the list and install each app.
+
+| App | What it is for |
+|---|---|
+| <App id="retroarch" nombre="RetroArch (AArch64)" /> | Classic consoles and arcade |
+| <App id="duckstation" /> | PlayStation |
+| <App id="nethersx2" /> | PlayStation 2 |
+| <App id="ppsspp" /> | PSP |
+| <App id="vita3k" /> | PS Vita |
+| <App id="watermelonds" /> | Nintendo DS, designed for dual screens |
+| <App id="azahar" /> | Nintendo 3DS |
+| <App id="dolphin" /> | GameCube, Wii and Triforce |
+| <App id="cemu" nombre="Cemu (DS)" /> | Wii U, dual-screen version |
+| <App id="eden" /> | Switch |
+| <App id="flycast" /> | Dreamcast, Naomi and Atomiswave |
+| <App id="cocoon" nombre="Cocoon FE" /> | Frontend |
+
+The list is a selection from the [Obtainium Emulation Pack](https://github.com/RJNY/Obtainium-Emulation-Pack), which has many more apps.
+
+:::note[Two apps from unofficial sources]
+In this list, DuckStation is downloaded from a third-party mirror, and Cemu is a community port: the official project does not publish an Android version. If you would rather not use them, delete them from the list. RetroArch also covers PlayStation.
+:::
+
+## Install ES-DE
+
+ES-DE is not in the list. You can get the Android version through the channels listed on [es-de.org](https://es-de.org): Patreon, Samsung Galaxy Store or Huawei AppGallery.
+
+## Install the RetroArch cores
+
+RetroArch comes empty: each console needs a "core". With Wi-Fi on, go to **Main Menu → Online Updater → Core Downloader**.
+
+<Tabla tipo="cores" />
+
+Use Mesen for Famicom Disk System, and MAME - Current for Model 2. These are the ones ES-DE uses by default, except for `cps` and `gameandwatch`, which you need to [change in ES-DE](/ayn-thor-setup/en/es-de/#choose-the-emulator-for-each-system). Install only the ones for the consoles you have. We use DuckStation for PlayStation, so you do not need a core for it.
+
+If a core or a BIOS file is missing, RetroArch usually stays on a **black screen**, with no error message.
+
+## Keep it up to date
+
+Obtainium looks for new versions on its own. If everything works, there is no need to update each emulator on day one: a new version can break your save states or the link with the frontend.

@@ -1,0 +1,22 @@
+---
+title: AYN Thor from scratch
+description: A guide to setting up an AYN Thor with Obtainium, emulators, BIOS files, ES-DE and Cocoon.
+template: splash
+hero:
+  tagline: Emulators, BIOS files and frontends, ready step by step.
+---
+
+import { ruta } from '../../../data/sistemas';
+
+<ol class="pasos">
+	<li><div><a href={ruta('en/preparar/')}>Prepare the console</a><p>microSD card, permissions and recommended order.</p></div><span class="iconos"></span></li>
+	<li><div><a href={ruta('en/obtainium/')}>Install the apps</a><p>A single file adds 12 apps to Obtainium.</p></div><span class="iconos"><img src={ruta("apps/obtainium.webp")} alt="" /></span></li>
+	<li><div><a href={ruta('en/carpetas/')}>Set up the folders</a><p>What goes on the microSD card and what stays in internal storage.</p></div><span class="iconos"></span></li>
+	<li><div><a href={ruta('en/bios/general/')}>Add the BIOS files</a><p>Name, location and how to check them for each emulator.</p></div><span class="iconos"><img src={ruta("apps/retroarch.webp")} alt="" /><img src={ruta("apps/duckstation.webp")} alt="" /><img src={ruta("apps/flycast.webp")} alt="" /></span></li>
+	<li><div><a href={ruta('en/es-de/')}>Set up ES-DE</a><p>Folders, default emulators, artwork and dual screen.</p></div><span class="iconos"><img src={ruta("apps/es-de.webp")} alt="" /><img src={ruta("apps/companion.webp")} alt="" /></span></li>
+	<li><div><a href={ruta('en/cocoon/')}>Set up Cocoon</a><p>Library, icons, dual screen and ES-DE data.</p></div><span class="iconos"><img src={ruta("apps/cocoon.svg")} alt="" /></span></li>
+	<li><div><a href={ruta('en/juegos/')}>Choose what to play</a><p>Recommendations for each system.</p></div><span class="iconos"></span></li>
+	<li><div><a href={ruta('en/problemas/')}>Fix problems</a><p>What to check if a game does not show up or does not start.</p></div><span class="iconos"></span></li>
+</ol>
+
+Unofficial guide, not affiliated with AYN. It does not contain or link to games, BIOS files, firmware or keys. See where the logos and images come from in the [credits](/ayn-thor-setup/en/creditos/).

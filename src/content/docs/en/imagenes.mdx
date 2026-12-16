@@ -1,0 +1,111 @@
+---
+title: Download covers and videos
+description: How to get covers, screenshots, logos and videos with ScreenScraper or Libretro, and use them in ES-DE and Cocoon.
+---
+
+import { ruta } from '../../../data/sistemas';
+
+Do it once in ES-DE and then sync Cocoon, which [uses the same images](/ayn-thor-setup/en/cocoon/#use-the-es-de-data).
+
+## Which method to choose
+
+| | ScreenScraper | Libretro |
+|---|---|---|
+| Where you do it | On the console, from ES-DE | On a PC, with a script |
+| Account | Free | Not needed |
+| Covers, screenshots and logos | Yes | Yes |
+| Videos, descriptions and ratings | Yes | No |
+| Arcade | Yes | No, with our script |
+
+**Start with ScreenScraper**, which is the most complete. Libretro is a good choice if you do not want to create an account, or to fill in the gaps.
+
+Before anything else, give each game a clear name, such as `Super Mario World (Europe).sfc`. For arcade games, keep the original name of the `.zip`.
+
+## With ScreenScraper, from ES-DE
+
+1. Create an account at [screenscraper.fr](https://www.screenscraper.fr).
+2. In ES-DE, open **Main menu → Scraper**.
+3. In **Account settings**, enter your username and password, and turn on **Use this account for ScreenScraper**.
+4. In **Content settings**, choose what to download. Videos and manuals take up the most space.
+5. In **Other settings**, choose your region and your **Preferred language**.
+6. In **Scrape these systems**, select **only one** to try it out.
+7. Press **Start**. If the results are right, repeat with the rest.
+
+Do not switch to another app while it downloads: if ES-DE reloads, the process stops.
+
+:::caution[Use a password you do not use elsewhere]
+ES-DE stores the ScreenScraper password unencrypted, in `ES-DE/settings/es_settings.xml`. Do not share that file.
+:::
+
+### If the results are wrong
+
+- **Some games are missing:** in **Scrape these games**, choose **No game image** and repeat. This also lets you continue another day if you reach your account's daily limit.
+- **It mistakes one game for another:** in **Other settings**, turn on **Interactive mode** to choose the result yourself.
+- **Only one game fails:** select it, open the gamelist options, go to **Edit this game's metadata** and press **Scrape**. You can correct the name it searches for.
+- **Your file names are unclear:** try **Search using file hashes**, which recognises the game by its contents. It only works with interactive mode turned off.
+
+## With Libretro, from the PC
+
+[Libretro](https://github.com/libretro-thumbnails), the project behind RetroArch, publishes an open collection of covers, screenshots, title screens and logos. ES-DE does not download it by itself, so we have prepared a script that looks for each game and saves the images with the name and folder ES-DE expects.
+
+1. Install [Python](https://www.python.org/downloads/) if you do not have it.
+2. Download <a href={ruta('caratulas.py')} download>caratulas.py</a>.
+3. Connect the microSD card to the PC.
+4. Open a terminal in the script's folder. Give it your games folder, where to save the images and the systems you want:
+
+```powershell
+python caratulas.py G:\Roms downloaded_media snes megadrive gba
+```
+
+5. Copy the **contents** of `downloaded_media` into `ES-DE/downloaded_media`, in the console's internal storage.
+6. Close ES-DE and open it again.
+
+The script only reads the names of your games: it does not change them or send them anywhere. You can run it again when you add more, because it does not download what is already in the output folder. Games it cannot find are listed in `no-cover-<system>.txt`, or `sin-caratula-<system>.txt` if your computer is in Spanish.
+
+It looks for the exact name first and, if it is not there, for the same title from another region. Check the results in case an edition does not match.
+
+**It does not cover Switch or arcade.** Use ScreenScraper for those.
+
+### RetroArch thumbnails
+
+RetroArch can also download them in **Online Updater → Playlist Thumbnails Updater**. You need to scan your games first to create its playlists, and the images are **only shown inside RetroArch**: ES-DE and Cocoon do not use them.
+
+## With images you already have
+
+ES-DE **does not read the image paths in `gamelist.xml`**, or any images in the games folder. It looks for each file by the name of the game:
+
+```text
+Roms/snes/My game.sfc
+ES-DE/downloaded_media/snes/covers/My game.png
+ES-DE/downloaded_media/snes/videos/My game.mp4
+ES-DE/gamelists/snes/gamelist.xml
+```
+
+| Folder | Contents |
+|---|---|
+| `covers` | Covers |
+| `screenshots` | Screenshots |
+| `titlescreens` | Title screens |
+| `marquees` | Logos |
+| `videos` | Videos |
+| `manuals` | PDF manuals |
+
+If you come from Batocera or Recalbox, you will need to move the images to these folders and the `gamelist.xml` files to `ES-DE/gamelists`.
+
+If the game is in a subfolder, the image must be in a matching subfolder.
+
+## Create the combined images
+
+**Miximages** put the screenshot, logo and cover together in one picture. ES-DE creates them while it downloads. If you copied the images by hand, create them yourself:
+
+1. In **Scrape these systems**, select the ones you want.
+2. In the same menu, open **Miximage settings**.
+3. Use the **Offline generator**.
+
+Each game needs at least one picture in `screenshots`.
+
+## Only in Cocoon
+
+If you do not use ES-DE, Cocoon has its own download in **Settings → Library & Data → Scrape**. LaunchBox and IGDB do not ask for an account. ScreenScraper and SteamGridDB have to be connected first in **Settings → Integrations**.
+
+Choose **Missing Basics** to fill in only what is missing. There are more options in the [Cocoon guide](https://cocoon-shell.com/wiki/scraping).

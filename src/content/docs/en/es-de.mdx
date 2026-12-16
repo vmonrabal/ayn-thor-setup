@@ -1,0 +1,51 @@
+---
+title: Set up ES-DE
+description: First start, default emulators, artwork and bottom screen.
+---
+
+import Captura from '../../../components/Captura.astro';
+import Ficha from '../../../components/Ficha.astro';
+import Tabla from '../../../components/Tabla.astro';
+
+<Ficha app="es-de" />
+
+[ES-DE](https://es-de.org) shows your games by console, with covers and videos, and opens the right emulator. It does not include emulators or games.
+
+<Captura img="es-de-wii.webp" w={1280} h={720} alt="List of Wii games in ES-DE, with image, description and rating" pie="A game's page in ES-DE, on our AYN Thor, set to Spanish." />
+
+## First start
+
+1. Grant the storage permission.
+2. **Data folder:** accept the one it suggests, `ES-DE` in internal storage.
+3. **Games folder:** switch to the microSD card and choose `Roms`.
+4. **Create the system folders:** this is optional. Each one includes a `systeminfo.txt` with the formats it accepts.
+
+If it does not find any games, it just shows a message. Check the [folder names](/ayn-thor-setup/en/carpetas/#folder-names).
+
+## Choose the emulator for each system
+
+ES-DE uses RetroArch for many systems. To change it, go to **Main menu → Other settings → Alternative emulators**. If you use the list of apps in this guide, check these:
+
+<Tabla tipo="esde" />
+
+`switch`, `wiiu` and `psvita` already use Eden, Cemu and Vita3K.
+
+:::note[If DuckStation does not open games]
+On our AYN Thor, with Android 13, DuckStation opens them from ES-DE without trouble. But [some users cannot get it to work](https://github.com/GlazedBelmont/es-de-android-custom-systems/issues/125) with the rewritten version that came out in October 2026.
+
+If that happens to you, use the **SwanStation** or **Beetle PSX** cores in RetroArch, which use the same BIOS files.
+:::
+
+Open each emulator once before using it from ES-DE. If you have not finished its setup wizard or allowed it to read the game folder, ES-DE will not be able to launch games.
+
+## Add covers and videos
+
+ES-DE can download them from ScreenScraper, and it also accepts the ones you have on your PC. The steps are in [Download covers and videos](/ayn-thor-setup/en/imagenes/).
+
+## Use the bottom screen too
+
+ES-DE only fills the top screen. With [ES-DE Companion](/ayn-thor-setup/en/companion/), the bottom one shows the logo and picture of the selected game.
+
+## Use it as the home screen
+
+Change it in Android's settings, under the default home app. Before that, import your Android apps into ES-DE, so that you can still reach Settings.
