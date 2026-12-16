@@ -1,0 +1,133 @@
+---
+title: BIOS de cada emulador
+description: Dónde poner BIOS, firmware y claves en DuckStation, NetherSX2, Eden, Flycast y los demás.
+---
+
+import Ficha from '../../../components/Ficha.astro';
+
+Los menús pueden cambiar un poco según la versión y el idioma.
+
+Abre cada app una vez antes de copiar nada, para que cree sus carpetas.
+
+## DuckStation (PlayStation)
+
+<Ficha app="duckstation" sistemas={['psx']} />
+
+**Ajustes → BIOS → carpeta de BIOS** y elige `BIOS/duckstation`. Valen los mismos `scph5500`, `scph5501` y `scph5502` que en [RetroArch](/ayn-thor-setup/bios/retroarch/). Deja la región en automático.
+
+## NetherSX2 (PlayStation 2)
+
+<Ficha app="nethersx2" sistemas={['ps2']} />
+
+El asistente inicial te pide la BIOS. También puedes ir a **Ajustes → BIOS** e importarla. Necesitas el fichero `.bin` de tu consola. Si tienes el `.nvm` y el `.mec` que lo acompañan, déjalos juntos y con el mismo nombre.
+
+## Eden (Switch)
+
+<Ficha app="eden" sistemas={['switch']} />
+
+Las claves y el firmware deben salir de **tu propia consola**. Instálalos en este orden, desde los ajustes de Eden:
+
+1. `prod.keys`.
+2. El firmware.
+3. Cierra Eden y vuelve a abrirlo.
+
+Las claves deben ser de la **misma versión que el firmware o posterior**. Una clave antigua no abre un firmware nuevo.
+
+Si los juegos se cierran al empezar, mira [cómo cambiar el controlador gráfico](/ayn-thor-setup/problemas/#los-juegos-de-switch-se-cierran-al-empezar).
+
+## Vita3K (PS Vita)
+
+<Ficha app="vita3k" sistemas={['psvita']} />
+
+Al abrirlo por primera vez te pide dos paquetes. Instálalos en este orden:
+
+1. El firmware, `PSVUPDAT.PUP`.
+2. El paquete de fuentes, `PSP2UPDAT.PUP`.
+
+Sony publica el firmware de PS Vita en su web oficial de soporte.
+
+## Flycast (Dreamcast, Naomi, Atomiswave)
+
+<Ficha app="flycast" sistemas={['dreamcast', 'naomi', 'naomi2', 'atomiswave']} />
+
+1. Copia los ficheros a `BIOS/flycast` en la microSD.
+2. En los ajustes de Flycast, busca **Custom Paths → BIOS Folders** y añade esa carpeta.
+3. Cierra los ajustes con **Done** para que se guarden.
+
+| Fichero | Para qué |
+|---|---|
+| `dc_boot.bin`, `dc_flash.bin` | Dreamcast |
+| `naomi.zip` | Naomi |
+| `naomi2.zip` | Naomi 2 |
+| `awbios.zip` | Atomiswave |
+
+Van **directamente en la carpeta**, sin la subcarpeta `dc` que usa RetroArch. Flycast los lee desde ahí cada vez, así que no los borres de la tarjeta.
+
+### Permiso para cada carpeta de juegos
+
+Para abrir juegos desde ES-DE, a Flycast no le basta con tener acceso a `Roms`. En **Settings → General → Content Location**, añade una por una las que uses:
+
+- `Roms/dreamcast`
+- `Roms/naomi`
+- `Roms/naomi2`
+- `Roms/atomiswave`
+
+Si falta alguna, Flycast muestra el error «Storage access failed» al abrir un juego desde ES-DE.
+
+## Cemu (Wii U)
+
+<Ficha app="cemu" sistemas={['wiiu']} />
+
+Solo hace falta si tus juegos están cifrados (`.wud` o `.wux`). Copia tu `keys.txt` en la carpeta de datos de Cemu:
+
+```text
+Android/data/info.cemu.cemu/files/
+```
+
+Los juegos `.wua` no lo necesitan.
+
+## Dolphin (GameCube y Wii)
+
+<Ficha app="dolphin" sistemas={['gc', 'wii', 'triforce']} />
+
+No necesita BIOS. El fichero `IPL.bin` solo sirve para ver la animación de arranque de GameCube. Si lo quieres, va en la carpeta de su región (`EUR`, `USA` o `JAP`):
+
+```text
+Android/data/org.dolphinemu.dolphinemu/files/GC/EUR/IPL.bin
+```
+
+### Virtua Striker 4 y otras recreativas Triforce
+
+Dolphin también abre juegos de Triforce. Si *Virtua Striker 4 Ver. 2006* avisa de que el firmware no cumple los requisitos, necesita `segaboot.gcm`. Puedes sacarlo de tu propia copia: es el fichero `firm/segaboot.img01` del disco, con otro nombre.
+
+```text
+Android/data/org.dolphinemu.dolphinemu/files/Triforce/segaboot.gcm
+```
+
+Asigna también los botones de **moneda**, **Servicio** y **Test**. La primera vez, entra en el menú de Test, elige **Enter Game Test → System Update**, sal y calibra el stick cuando te lo pida.
+
+### Asigna los botones
+
+En nuestra consola, Dolphin venía **sin los botones físicos asignados** para GameCube. Antes de jugar, entra en sus ajustes de mando de GameCube y asigna los botones, la cruceta, los sticks y los gatillos.
+
+## WatermelonDS (Nintendo DS)
+
+<Ficha app="watermelonds" sistemas={['nds']} />
+
+Opcional: incluye una BIOS propia que basta para la mayoría de los juegos. Para usar la original, activa la BIOS personalizada en **Ajustes → Sistema** y elige la carpeta con `bios7.bin`, `bios9.bin` y `firmware.bin`. No la borres después: la lee desde ahí.
+
+## Azahar (Nintendo 3DS)
+
+<Ficha app="azahar" sistemas={['n3ds']} />
+
+No necesita BIOS, pero **los juegos deben estar descifrados**. Azahar no abre los cifrados.
+
+## PPSSPP (PSP)
+
+<Ficha app="ppsspp" sistemas={['psp']} />
+
+No necesita nada. Cuando le des acceso a la carpeta de juegos, usa el botón **Browse** (Examinar). Si no, ES-DE no podrá abrirlos.
+
+## No puedo entrar en Android/data
+
+Las versiones recientes de Android esconden esa carpeta a los gestores de archivos. Prueba a conectar la consola al PC por USB, en modo transferencia de archivos, y copiar desde el Explorador de Windows.

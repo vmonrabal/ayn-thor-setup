@@ -1,0 +1,7 @@
+---
+import { apps, ruta, type AppId } from '../data/sistemas';
+interface Props { id: AppId; nombre?: string }
+const { id, nombre } = Astro.props;
+const a = apps[id];
+---
+<span class="app"><img src={ruta(`apps/${a.img}`)} alt="" width="28" height="28" loading="lazy" /><span>{nombre ?? a.nombre}</span></span>

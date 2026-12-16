@@ -1,0 +1,6 @@
+---
+import { ruta } from '../data/sistemas';
+interface Props { img: string; alt: string; pie: string; w: number; h: number }
+const { img, alt, pie, w, h } = Astro.props;
+---
+<figure class="captura not-content"><img src={ruta(`img/${img}`)} alt={alt} width={w} height={h} loading="lazy" /><figcaption>{pie}</figcaption></figure>

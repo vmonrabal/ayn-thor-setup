@@ -1,0 +1,71 @@
+---
+title: Configurar ES-DE
+description: Primer arranque, emuladores por defecto, imágenes y scraper.
+---
+
+import Captura from '../../components/Captura.astro';
+import Ficha from '../../components/Ficha.astro';
+import Tabla from '../../components/Tabla.astro';
+
+<Ficha app="es-de" />
+
+[ES-DE](https://es-de.org) muestra tus juegos por consola, con carátulas y vídeos, y abre el emulador que toca. No incluye emuladores ni juegos.
+
+<Captura img="es-de-wii.webp" w={1280} h={720} alt="Lista de juegos de Wii en ES-DE, con imagen, descripción y valoración" pie="La ficha de un juego en ES-DE, en nuestra AYN Thor." />
+
+## Primer arranque
+
+1. Dale el permiso de almacenamiento.
+2. **Carpeta de datos:** acepta la que propone, `ES-DE` en la memoria interna.
+3. **Carpeta de juegos:** cambia a la microSD y elige `Roms`.
+4. **Crear las carpetas de sistemas:** es opcional. Cada una incluye un `systeminfo.txt` con los formatos que admite.
+
+Si no encuentra ningún juego, solo mostrará un aviso. Revisa los [nombres de las carpetas](/ayn-thor-setup/carpetas/#nombres-de-las-carpetas).
+
+## Elegir el emulador de cada sistema
+
+ES-DE usa RetroArch en muchos sistemas. Para cambiarlo, entra en **Menú principal → Other settings → Alternative emulators**. Si usas la lista de apps de esta guía, revisa estos:
+
+<Tabla tipo="esde" />
+
+`switch`, `wiiu` y `psvita` ya usan Eden, Cemu y Vita3K.
+
+:::note[Si DuckStation no abre los juegos]
+En nuestra AYN Thor, con Android 13, DuckStation los abre sin problemas desde ES-DE. Pero [algunos usuarios no lo consiguen](https://github.com/GlazedBelmont/es-de-android-custom-systems/issues/125) con la versión reescrita que apareció en octubre de 2026.
+
+Si te pasa, usa los cores **SwanStation** o **Beetle PSX** de RetroArch, que aprovechan las mismas BIOS.
+:::
+
+Abre cada emulador una vez antes de usarlo desde ES-DE. Si no has completado su asistente inicial ni le has dado permiso para leer la carpeta de juegos, ES-DE no podrá lanzarlos.
+
+## Descargar carátulas y vídeos
+
+1. Crea una cuenta gratuita en [ScreenScraper](https://www.screenscraper.fr).
+2. En ES-DE, entra en **Menú principal → Scraper** y escribe tus datos en **Account settings**.
+3. En **Content settings**, elige qué descargar. Los vídeos son lo que más ocupa.
+4. Empieza por un solo sistema, para comprobar que acierta.
+
+## Aprovechar imágenes que ya tienes
+
+ES-DE **no lee las rutas de imágenes de `gamelist.xml`** ni las que haya en la carpeta de juegos. Busca cada fichero por el nombre del juego:
+
+```text
+Roms/snes/Mi juego.sfc
+ES-DE/downloaded_media/snes/covers/Mi juego.png
+ES-DE/downloaded_media/snes/videos/Mi juego.mp4
+ES-DE/gamelists/snes/gamelist.xml
+```
+
+| Carpeta | Contenido |
+|---|---|
+| `covers` | Carátulas |
+| `screenshots` | Capturas |
+| `marquees` | Logos |
+| `videos` | Vídeos |
+| `manuals` | Manuales en PDF |
+
+Si vienes de Batocera o Recalbox, tendrás que mover las imágenes a estas carpetas y los `gamelist.xml` a `ES-DE/gamelists`.
+
+## Usarlo como pantalla de inicio
+
+Se cambia en los ajustes de Android, en la app de inicio predeterminada. Antes, importa en ES-DE tus apps de Android, para tener a mano los Ajustes.

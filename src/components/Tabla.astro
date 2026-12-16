@@ -1,0 +1,23 @@
+---
+import App from './App.astro';
+import Sis from './Sis.astro';
+import { sistemas } from '../data/sistemas';
+interface Props { tipo: 'carpetas' | 'cores' | 'esde' }
+const { tipo } = Astro.props;
+const filas = sistemas.filter((s) => tipo === 'carpetas' || (tipo === 'cores' ? s.core : s.esde));
+const cab = { carpetas: ['Carpeta', 'Se abre con'], cores: ['Core'], esde: ['Carpeta', 'Elige'] }[tipo];
+---
+<table class="tabla-sistemas">
+	<thead><tr><th>Sistema</th>{cab.map((c) => <th>{c}</th>)}</tr></thead>
+	<tbody>
+		{filas.map((s) => (
+			<tr>
+				<td><Sis id={s.id} /></td>
+				{tipo !== 'cores' && <td><code>{s.id}</code></td>}
+				{tipo === 'carpetas' && <td><App id={s.app} /></td>}
+				{tipo === 'cores' && <td>{s.core}</td>}
+				{tipo === 'esde' && <td>{s.esde}</td>}
+			</tr>
+		))}
+	</tbody>
+</table>

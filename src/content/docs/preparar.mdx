@@ -1,0 +1,38 @@
+---
+title: Preparar la consola
+description: Lo que conviene tener listo antes de instalar nada.
+---
+
+import Captura from '../../components/Captura.astro';
+
+<Captura img="thor-negra.webp" w={1024} h={1024} alt="AYN Thor negra, abierta" pie="La AYN Thor en negro. Imagen: AYN." />
+
+## Qué necesitas
+
+- La AYN Thor, cargada y con wifi.
+- Una microSD con espacio para tus juegos.
+- Un PC para copiar ficheros. No es obligatorio, pero ahorra mucho tiempo.
+- Tus propias copias de juegos y BIOS.
+
+## Preparar la microSD
+
+1. Formatéala en **exFAT**. FAT32 no admite ficheros de más de 4 GB.
+2. Crea dos carpetas en la raíz: `Roms` y `BIOS`.
+3. Para copiar muchos juegos, mete la tarjeta en un lector conectado al PC. Suele ser más rápido que el cable USB de la consola.
+4. Expúlsala desde el sistema antes de sacarla.
+
+## El orden importa
+
+Sigue este orden y, si algo falla, sabrás dónde está el problema:
+
+1. Instala los emuladores.
+2. Coloca las BIOS.
+3. Abre un juego **desde cada emulador**.
+4. Solo entonces, configura ES-DE y Cocoon.
+
+Los frontends únicamente abren los emuladores. Si un juego no arranca desde el emulador, tampoco lo hará desde ES-DE.
+
+## Permisos que te pedirá Android
+
+- **Instalar apps desconocidas:** hay que permitirlo para el navegador y para Obtainium.
+- **Acceso a una carpeta:** muchos emuladores piden que elijas dónde están los juegos. Elige la carpeta del sistema concreto, por ejemplo `Roms/ps2`, y no `Roms` entera. Lo [recomienda la documentación de ES-DE](https://docs.es-de.org/android/). Si un emulador abre varios sistemas, como [Flycast](/ayn-thor-setup/bios/emuladores/#permiso-para-cada-carpeta-de-juegos), añade todas sus carpetas.

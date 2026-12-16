@@ -1,0 +1,7 @@
+---
+import { sistema, ruta } from '../data/sistemas';
+interface Props { id: string; nombre?: string }
+const { id, nombre } = Astro.props;
+const n = nombre ?? ({ fds: 'Famicom Disk System', model2: 'Model 2' } as Record<string, string>)[id] ?? sistema(id).nombre;
+---
+<span class="sis"><img class="logo" src={ruta(`sistemas/${id}.svg`)} alt="" loading="lazy" /><span>{n}</span></span>

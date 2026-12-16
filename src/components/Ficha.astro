@@ -1,0 +1,10 @@
+---
+/** Icono del emulador y logos de lo que emula, bajo el título de cada sección. */
+import { apps, ruta, sistema, type AppId } from '../data/sistemas';
+interface Props { app: AppId; sistemas?: string[] }
+const { app, sistemas = [] } = Astro.props;
+---
+<div class="ficha not-content">
+	<img class="icono" src={ruta(`apps/${apps[app].img}`)} alt={`Icono de ${apps[app].nombre}`} width="56" height="56" loading="lazy" />
+	{sistemas.map((s) => <img class="logo" src={ruta(`sistemas/${s}.svg`)} alt={sistema(s).nombre} loading="lazy" />)}
+</div>

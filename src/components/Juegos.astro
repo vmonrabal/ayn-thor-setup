@@ -1,0 +1,20 @@
+---
+import App from './App.astro';
+import { sistemas, ruta } from '../data/sistemas';
+interface Props { familia: string }
+---
+<div class="juegos not-content">
+	{sistemas.filter((s) => s.familia === Astro.props.familia).map((s) => (
+		<section id={s.id} aria-labelledby={`t-${s.id}`}>
+			<header>
+				<h3 id={`t-${s.id}`}><img class="logo" src={ruta(`sistemas/${s.id}.svg`)} alt={s.nombre} loading="lazy" /></h3>
+				<App id={s.app} />
+			</header>
+			<div>
+				<p class="primero">{s.juegos[0]}{s.vistos?.includes(s.juegos[0]) && <span class="visto">Probado</span>}</p>
+				{s.nota && <p class="nota">{s.nota}</p>}
+				<ul>{s.juegos.slice(1).map((j) => <li>{j}{s.vistos?.includes(j) && <span class="visto">Probado</span>}</li>)}</ul>
+			</div>
+		</section>
+	))}
+</div>

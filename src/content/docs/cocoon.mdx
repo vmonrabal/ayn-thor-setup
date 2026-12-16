@@ -1,0 +1,70 @@
+---
+title: Configurar Cocoon
+description: Biblioteca, carpetas no reconocidas, datos de ES-DE y doble pantalla.
+---
+
+import Captura from '../../components/Captura.astro';
+import Ficha from '../../components/Ficha.astro';
+
+<Ficha app="cocoon" />
+
+[Cocoon](https://cocoon-shell.com/wiki/getting-started) es una pantalla de inicio para Android pensada para jugar, con soporte para **doble pantalla**. Está en fase beta, así que los menús pueden cambiar.
+
+<Captura img="cocoon-arriba.webp" w={1280} h={720} alt="Inicio de Cocoon con un icono ilustrado para cada consola" pie="Cocoon en nuestra AYN Thor, con los iconos de Iisu interpreted." />
+
+## ¿ES-DE o Cocoon?
+
+Puedes usar los dos con los mismos juegos. Los [datos de ES-DE también sirven en Cocoon](#aprovechar-los-datos-de-es-de), así que solo tienes que descargar las imágenes una vez.
+
+## Primer arranque
+
+1. Elige idioma y decide si será tu pantalla de inicio.
+2. Elige una carpeta para sus datos. Usa una propia, como `Cocoon` en la memoria interna, y no la de ES-DE.
+3. Elige qué pantalla será la principal.
+4. Elige **Smart Folders** para agrupar los juegos por consola.
+5. Selecciona `Roms` en la microSD y busca los juegos.
+
+## Añadir carpetas que no reconoce
+
+Cocoon admite menos sistemas que ES-DE. Primero [conecta los datos de ES-DE](#aprovechar-los-datos-de-es-de), porque así empareja carpetas como `megadrive` y `cps`. Si después te falta alguno:
+
+1. Entra en **Settings → Library & Data → Platforms**.
+2. Pulsa **Add Platform** y elige la consola equivalente. Por ejemplo, Mega Drive es Sega Genesis.
+3. Selecciona tu carpeta y el emulador.
+4. Usa **Settings → Library & Data → Rescan Games**.
+
+Activa **Scan Subfolders** solo si los juegos están dentro de subcarpetas.
+
+## Elegir el emulador
+
+En **Settings → Library & Data → Platforms**, abre la consola y cambia **Default Player**. Para un solo juego, pulsa **Y → Edit** y cambia **Player**.
+
+## Aprovechar los datos de ES-DE
+
+1. Entra en **Settings → Library & Data → ES-DE Integration**.
+2. Selecciona la carpeta `ES-DE` de la memoria interna.
+3. **Revisa las consolas emparejadas**, sobre todo las que tienen nombres distintos.
+4. Decide qué datos tienen prioridad, los de ES-DE o los de Cocoon.
+5. Inicia la sincronización.
+
+Importa títulos, descripciones, carátulas, capturas, logos y vídeos. Puedes activar la comprobación al arrancar para que recoja los cambios.
+
+## Cambiar los iconos de las consolas
+
+Los iconos de serie son carpetas muy parecidas entre sí. Puedes poner los logotipos de cada consola:
+
+1. En el inicio de Cocoon, abre **Pods → Silk**, su tienda de temas.
+2. Descarga un paquete de **Smart Folders**. Nosotros usamos **Iisu interpreted**, que incluye iconos, logotipos y fondos.
+3. Entra en **Settings → Look & feel → Themes**.
+4. Elige el paquete en **Smart folder icons**, **Smart folder logos** y **Smart folder heroes**. Son tres ajustes distintos.
+
+<Captura img="cocoon-temas.webp" w={1280} h={720} alt="Ajuste Themes de Cocoon, con Smart folder icons, logos y heroes en Iisu interpreted" pie="Los tres ajustes, con el paquete ya elegido." />
+
+En esa misma pantalla puedes elegir el tema claro, oscuro u OLED, de negro puro.
+
+## Doble pantalla
+
+- **Pantallas al revés:** **Settings → System & Advance → Reverse Display Roles**.
+- **Elegir dónde se abre un juego:** pulsa **Y → Launch** para una vez, o **Y → Edit** para guardarlo.
+
+Más detalles en la [página de doble pantalla de Cocoon](https://cocoon-shell.com/wiki/dual-screen).

@@ -1,0 +1,30 @@
+---
+title: Resumen rápido
+description: Toda la instalación en una página, para quien ya conoce el terreno.
+---
+
+import App from '../../components/App.astro';
+
+1. **Apps:** instala [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) e importa [este fichero](/ayn-thor-setup/ayn-thor-obtainium.json). ES-DE se instala [aparte](/ayn-thor-setup/obtainium/#instalar-es-de).
+2. **microSD:** crea `Roms/` y `BIOS/`. Dentro de `Roms/`, una carpeta por sistema con el [nombre exacto](/ayn-thor-setup/carpetas/#nombres-de-las-carpetas).
+3. **Memoria interna:** deja `ES-DE/` en la raíz, donde la propone la app.
+4. **BIOS:** apunta cada emulador a su carpeta. Dolphin y Cemu la esperan en su carpeta de datos. Eden y Vita3K la instalan desde su menú.
+5. **Abre un juego desde cada emulador** antes de tocar los frontends. Así sabrás que el emulador funciona. En Dolphin, asigna antes los botones. En Flycast, [da permiso a cada carpeta](/ayn-thor-setup/bios/emuladores/#permiso-para-cada-carpeta-de-juegos).
+6. **ES-DE:** elige `Roms` de la SD y fija los [emuladores por defecto](/ayn-thor-setup/es-de/#elegir-el-emulador-de-cada-sistema).
+7. **Cocoon:** elige la misma carpeta `Roms`, conecta los datos de ES-DE y añade a mano los sistemas que falten.
+
+## Qué necesita cada emulador
+
+| Emulador | Sistema | ¿BIOS o firmware? |
+|---|---|---|
+| <App id="retroarch" /> | Consolas clásicas y arcade | Depende del core |
+| <App id="duckstation" /> | PlayStation | Sí |
+| <App id="nethersx2" /> | PlayStation 2 | Sí |
+| <App id="eden" /> | Switch | Sí: claves y firmware |
+| <App id="vita3k" /> | PS Vita | Sí: firmware |
+| <App id="cemu" /> | Wii U | Claves, si los juegos están cifrados |
+| <App id="flycast" /> | Dreamcast, Naomi, Atomiswave | Recomendable en Dreamcast; necesaria en arcade |
+| <App id="watermelonds" /> | Nintendo DS | Opcional |
+| <App id="dolphin" /> | GameCube y Wii | Opcional |
+| <App id="azahar" /> | Nintendo 3DS | No, pero los juegos deben estar descifrados |
+| <App id="ppsspp" /> | PSP | No |
