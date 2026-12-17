@@ -8,7 +8,7 @@ You can follow this guide by hand or get help from [Claude Code](https://code.cl
 We made a free, open source plugin for this: [retro-handheld-config](https://github.com/vmonrabal/retro-handheld-claude-plugin). It comes from what we learned setting up our AYN Thor.
 
 :::note[This is a first version]
-It already connects the console, plans, checks arcade and disc games, and tests games. It does not install or configure the emulators on its own yet. We tested it on an AYN Thor Base that was already set up, and we are using it to set up an AYANEO Pocket Air Mini from scratch. It is untested on other Android consoles, and consoles that run Linux are not supported yet.
+It already connects the console, plans, checks arcade and disc games, puts covers in ES-DE and tests games. It does not install or configure the emulators on its own yet. We tested it on an AYN Thor Base that was already set up, and we are using it to set up an AYANEO Pocket Air Mini from scratch. It is untested on other Android consoles, and consoles that run Linux are not supported yet.
 :::
 
 ## What you need
@@ -78,6 +78,16 @@ Check my PSX and Dreamcast games: no missing tracks, and every file reads to the
 ```
 
 Checking changes nothing. Before rebuilding games, Claude asks you and tells you which folder it will use.
+
+### Add covers
+
+Claude first asks whether you want covers only, or screenshots and title screens too. It uses the images already on your computer first, from RetroBat for example, and downloads from [libretro-thumbnails](https://github.com/libretro-thumbnails) only the ones that are missing. No videos: for those it explains ES-DE's own scraper.
+
+```text wrap
+Put covers for my games in ES-DE. Use the ones already in my RetroBat folder and download only the missing ones.
+```
+
+Before downloading or copying anything, it shows how many come from each place and which ones it matched by title only. It never replaces an image that is already on the console.
 
 ### Test games
 
