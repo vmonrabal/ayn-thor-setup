@@ -1,0 +1,118 @@
+---
+title: Set up with Claude
+description: Connect the console to your computer and let Claude help you plan, check and test the setup.
+---
+
+You can follow this guide by hand or get help from [Claude Code](https://code.claude.com/docs). With the console connected over USB, Claude sees which console it is, makes a plan with you, opens games and looks at the screen to find out whether they work.
+
+We made a free, open source plugin for this: [retro-handheld-config](https://github.com/vmonrabal/retro-handheld-claude-plugin). It comes from what we learned setting up our AYN Thor.
+
+:::note[This is a first version]
+It already connects the console, plans and tests games. It does not install or configure the emulators on its own yet. We tested it on an AYN Thor Base that was already set up. It is untested on other Android consoles, and consoles that run Linux are not supported yet.
+:::
+
+## What you need
+
+- [Claude Code](https://code.claude.com/docs) installed on your computer, and an account that includes it.
+- Python 3.9 or later.
+- [Android platform-tools](https://developer.android.com/tools/releases/platform-tools), Google's official package, which includes `adb`.
+- A USB **data** cable. Many cables only charge.
+
+`adb` is the program that talks to the console. If it is not in your `PATH`, put its full path in the `HANDHELD_ADB` environment variable.
+
+## Connect the console
+
+1. On the console, open the Android settings and find the device information.
+2. Tap **Build number** seven times. This makes the developer options appear.
+3. Open them and turn on **USB debugging**.
+4. With the console unlocked, connect it to the computer and accept the prompt on its screen.
+
+USB debugging gives a lot of control over the console. Only accept your own computer, and turn it off when you finish.
+
+## Install the plugin
+
+Create a folder for the setup, open Claude Code in it and type these two commands, one after the other:
+
+```text wrap
+/plugin marketplace add vmonrabal/retro-handheld-claude-plugin
+```
+
+```text wrap
+/plugin install retro-handheld-config@retro-handheld-config
+```
+
+If it cannot find the skills afterwards, close Claude Code and open it again.
+
+## What to ask
+
+Use your own words, in any language. Claude picks the right skill. You can copy these examples as they are.
+
+### Connect
+
+```text wrap
+My console is connected over USB but does not show up. Help me find out why.
+```
+
+### Start or continue
+
+```text wrap
+I have a new AYN Thor. Where do I begin?
+```
+
+```text wrap
+Continue setting up my console where we left off.
+```
+
+Claude will ask what you want to play and show you the plan before changing anything. It keeps track of progress in a `retro-handheld` folder, so always open Claude Code in the same place.
+
+### Test games
+
+```text wrap
+Test one game for each system and tell me which ones fail.
+```
+
+```text wrap
+My PS2 games show a black screen. Find out why.
+```
+
+Save and close your games before you start. Do not use the console while Claude is testing.
+
+## Other tasks, without their own skill
+
+The plugin does not have a skill for these yet. Claude can help by hand, but check its suggestions more carefully. Giving it the page from this guide gives it the right names and folders.
+
+```text wrap
+Check whether my games are in the folders this page describes and tell me what is wrong. Do not change anything.
+https://vmonrabal.github.io/ayn-thor-setup/en/carpetas/
+```
+
+```text wrap
+Check whether my BIOS files have the name and folder this page asks for. Do not change anything.
+https://vmonrabal.github.io/ayn-thor-setup/en/bios/emuladores/
+```
+
+```text wrap
+See which emulators I have installed and tell me which ones I need to play PS2, Dreamcast and DS. Do not install anything yet.
+```
+
+```text wrap
+Back up the ES-DE settings to the computer and tell me where you saved them.
+```
+
+We will add skills for these tasks over time.
+
+## Permissions and safety
+
+- **Looking changes nothing.** Reading the screen or the console's details needs no permission. Opening or closing apps and pressing buttons does, with Claude Code's normal permissions.
+- **Read each permission before you accept it.** The plugin tells Claude not to delete, move or replace files without asking you. Even so, keep a backup of your saved games.
+- **It does not look for games, BIOS, firmware or keys.** You bring your own.
+- **Captures that Claude looks at are sent to Anthropic**, like the rest of the conversation. Type passwords on the console yourself, and do not ask for captures while you do.
+
+## If something fails
+
+- **The console does not show up:** try another cable and another USB port, without a hub.
+- **It shows as "unauthorized":** unplug the cable, unlock the console, connect it again and accept the prompt.
+- **You use WSL:** set `HANDHELD_ADB` to the path of the Windows `adb.exe`. That is how we use it.
+- **A game does not start:** see the [common problems](/ayn-thor-setup/en/problemas/) too.
+
+Found a bug in the plugin? Report it in [its repository](https://github.com/vmonrabal/retro-handheld-claude-plugin/issues).

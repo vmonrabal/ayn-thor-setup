@@ -1,0 +1,118 @@
+---
+title: Configurar con Claude
+description: Conecta la consola al ordenador y deja que Claude te ayude a planificar, revisar y probar la configuración.
+---
+
+Puedes seguir esta guía a mano o pedirle ayuda a [Claude Code](https://code.claude.com/docs). Con la consola conectada por USB, Claude ve qué consola es, prepara un plan contigo, abre juegos y mira la pantalla para saber si funcionan.
+
+Para eso hemos creado un plugin gratuito y de código abierto: [retro-handheld-config](https://github.com/vmonrabal/retro-handheld-claude-plugin). Sale de lo que aprendimos al configurar nuestra AYN Thor.
+
+:::note[Es una primera versión]
+Ya conecta la consola, planifica y prueba juegos. Todavía no instala ni configura los emuladores por sí solo. Lo hemos probado en una AYN Thor Base ya configurada; en otras consolas Android está sin probar, y las que usan Linux aún no son compatibles.
+:::
+
+## Qué necesitas
+
+- [Claude Code](https://code.claude.com/docs) instalado en el ordenador y una cuenta que lo incluya.
+- Python 3.9 o posterior.
+- [Android platform-tools](https://developer.android.com/tools/releases/platform-tools), el paquete oficial de Google que incluye `adb`.
+- Un cable USB **de datos**. Muchos solo sirven para cargar.
+
+`adb` es el programa que habla con la consola. Si no está en el `PATH`, guarda su ruta completa en la variable de entorno `HANDHELD_ADB`.
+
+## Conectar la consola
+
+1. En la consola, abre los ajustes de Android y busca la información del dispositivo.
+2. Toca **Número de compilación** siete veces. Así aparecen las opciones para desarrolladores.
+3. Entra en ellas y activa **Depuración por USB**.
+4. Con la consola desbloqueada, conéctala al ordenador y acepta el aviso que sale en su pantalla.
+
+La depuración por USB da mucho control sobre la consola. Acepta solo tu propio ordenador y desactívala cuando termines.
+
+## Instalar el plugin
+
+Crea una carpeta para la configuración, abre Claude Code en ella y escribe estas dos órdenes, una detrás de otra:
+
+```text wrap
+/plugin marketplace add vmonrabal/retro-handheld-claude-plugin
+```
+
+```text wrap
+/plugin install retro-handheld-config@retro-handheld-config
+```
+
+Si después no encuentra las skills, cierra Claude Code y vuelve a abrirlo.
+
+## Qué pedirle
+
+Escribe con tus palabras, en el idioma que quieras. Claude elige la skill adecuada. Estos ejemplos se pueden copiar tal cual.
+
+### Conectar
+
+```text wrap
+Mi consola está conectada por USB, pero no aparece. Ayúdame a encontrar el motivo.
+```
+
+### Empezar o continuar
+
+```text wrap
+Tengo una AYN Thor nueva. ¿Por dónde empiezo?
+```
+
+```text wrap
+Continúa con la configuración de mi consola donde la dejamos.
+```
+
+Claude te preguntará a qué quieres jugar y te enseñará el plan antes de cambiar nada. Va apuntando el progreso en una carpeta `retro-handheld`, así que abre Claude Code siempre en el mismo sitio.
+
+### Probar juegos
+
+```text wrap
+Prueba un juego de cada sistema y dime cuáles fallan.
+```
+
+```text wrap
+Mis juegos de PS2 se quedan en negro. Averigua por qué.
+```
+
+Guarda la partida y cierra los juegos antes de empezar. No uses la consola mientras Claude hace las pruebas.
+
+## Otras tareas, sin skill propia
+
+Para esto el plugin aún no tiene una skill. Claude puede ayudarte a mano, pero revisa con más cuidado lo que propone. Pasarle la página de esta guía le da los nombres y carpetas correctos.
+
+```text wrap
+Revisa si mis juegos están en las carpetas que indica esta página y dime qué falla. No cambies nada.
+https://vmonrabal.github.io/ayn-thor-setup/carpetas/
+```
+
+```text wrap
+Comprueba si mis BIOS tienen el nombre y la carpeta que pide esta página. No cambies nada.
+https://vmonrabal.github.io/ayn-thor-setup/bios/emuladores/
+```
+
+```text wrap
+Mira qué emuladores tengo instalados y dime cuáles me faltan para jugar a PS2, Dreamcast y DS. No instales nada todavía.
+```
+
+```text wrap
+Haz una copia de la configuración de ES-DE en el ordenador y dime dónde la has guardado.
+```
+
+Iremos añadiendo skills para estas tareas.
+
+## Permisos y seguridad
+
+- **Mirar no cambia nada.** Leer la pantalla o los datos de la consola no necesita permiso. Abrir o cerrar apps y pulsar botones sí, con los permisos normales de Claude Code.
+- **Lee cada permiso antes de aceptarlo.** El plugin le indica a Claude que no borre, mueva ni sustituya ficheros sin preguntarte. Aun así, guarda una copia de tus partidas.
+- **No busca juegos, BIOS, firmware ni claves.** Tienes que aportar los tuyos.
+- **Las capturas que mira Claude se envían a Anthropic**, igual que el resto de la conversación. Escribe tú las contraseñas en la consola y no le pidas capturas mientras lo haces.
+
+## Si algo falla
+
+- **La consola no aparece:** prueba otro cable y otro puerto USB, sin pasar por un concentrador.
+- **Sale como «unauthorized»:** desconecta el cable, desbloquea la consola, vuelve a conectarla y acepta el aviso.
+- **Usas WSL:** indica en `HANDHELD_ADB` la ruta del `adb.exe` de Windows. Así la usamos nosotros.
+- **Un juego no arranca:** mira también los [problemas frecuentes](/ayn-thor-setup/problemas/).
+
+¿Has encontrado un fallo en el plugin? Cuéntalo en [su repositorio](https://github.com/vmonrabal/retro-handheld-claude-plugin/issues).
