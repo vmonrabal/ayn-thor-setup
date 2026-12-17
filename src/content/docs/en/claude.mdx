@@ -8,7 +8,7 @@ You can follow this guide by hand or get help from [Claude Code](https://code.cl
 We made a free, open source plugin for this: [retro-handheld-config](https://github.com/vmonrabal/retro-handheld-claude-plugin). It comes from what we learned setting up our AYN Thor.
 
 :::note[This is a first version]
-It already connects the console, plans and tests games. It does not install or configure the emulators on its own yet. We tested it on an AYN Thor Base that was already set up. It is untested on other Android consoles, and consoles that run Linux are not supported yet.
+It already connects the console, plans, checks arcade and disc games, and tests games. It does not install or configure the emulators on its own yet. We tested it on an AYN Thor Base that was already set up, and we are using it to set up an AYANEO Pocket Air Mini from scratch. It is untested on other Android consoles, and consoles that run Linux are not supported yet.
 :::
 
 ## What you need
@@ -64,6 +64,20 @@ Continue setting up my console where we left off.
 ```
 
 Claude will ask what you want to play and show you the plan before changing anything. It keeps track of progress in a `retro-handheld` folder, so always open Claude Code in the same place.
+
+### Check your games before copying them
+
+An arcade game is a `.zip` with many files. If one is missing, it will not start, even with the right name. Claude compares them with the emulator's official list and tells you which ones will run. If the missing pieces are in your other folders, it rebuilds the games in a new folder and leaves the originals as they are.
+
+```text wrap
+Check whether the arcade games in this folder will run with FinalBurn Neo. Look for missing pieces in my other arcade folders.
+```
+
+```text wrap
+Check my PSX and Dreamcast games: no missing tracks, and every file reads to the end.
+```
+
+Checking changes nothing. Before rebuilding games, Claude asks you and tells you which folder it will use.
 
 ### Test games
 
