@@ -1,0 +1,72 @@
+---
+title: Twilight Princess con Dusklight
+description: Cómo instalar Dusklight con doble pantalla para jugar a Twilight Princess sin emulador, con el mapa y los objetos en la pantalla de abajo.
+---
+
+[Dusklight](https://github.com/TwilitRealm/dusklight) es una versión de *The Legend of Zelda: Twilight Princess* hecha para PC y móviles a partir de la [descompilación del juego](https://github.com/zeldaret/tp). No es un emulador: el juego funciona como una app más, y añade mejoras y opciones nuevas. Es gratis y de código abierto.
+
+Para la Thor usamos un fork de Dusklight hecho por igawa6, [Dusklight con doble pantalla](https://github.com/igawa6/dusklight). Su autor lo hizo pensando en consolas como la AYN Thor. Lleva el mapa, los corazones, las rupias y los objetos a la pantalla de abajo, y deja la de arriba solo para el juego. No es un proyecto oficial de Dusklight.
+
+:::caution[El juego lo pones tú]
+Ni Dusklight ni esta web incluyen el juego. Necesitas tu propia copia del disco de GameCube o de Wii, volcada por ti (por ejemplo, [con Dolphin y una Wii](https://wiki.dolphin-emu.org/index.php?title=Ripping_Games)). Sirven las versiones europea, americana y japonesa, en `.iso` o `.rvz`. La versión coreana de Wii no funciona.
+:::
+
+Estos pasos son para la versión 2.0.3-ds-3.0.3. La probamos poco tiempo: arranca, carga el disco europeo, sale en español y usa las dos pantallas.
+
+## Instalarla
+
+En Obtainium, pulsa **Añadir app** y pega esta dirección:
+
+```text
+https://github.com/igawa6/dusklight
+```
+
+También puedes descargar el `.apk` de la [última versión](https://github.com/igawa6/dusklight/releases/latest) e instalarlo a mano.
+
+:::danger[Si ya tienes el Dusklight oficial]
+No se puede instalar encima: hay que desinstalar el oficial primero, y **al desinstalarlo se borran tus partidas**. Antes, en el Dusklight oficial, entra en **Settings → Prelaunch → Data Folder → Change Data Folder** y elige `Dusklight/data` en la tarjeta, como explicamos abajo. Después de instalar el fork, elige esa misma carpeta en el mismo sitio. Lo explica el [README del fork](https://github.com/igawa6/dusklight#coming-from-upstreamvanilla-dusklight).
+:::
+
+## Una carpeta para Dusklight
+
+Dusklight recuerda la ruta exacta del disco. Si un día renombras o mueves tus juegos, lo pierde y hay que volver a elegirlo. Por eso le damos una carpeta propia en la tarjeta, que no tocamos al ordenar los juegos:
+
+```text
+Dusklight/
+├── TwilightPrincess.rvz   ← una copia de tu disco, con un nombre corto
+└── data/                  ← partidas, ajustes y logros
+```
+
+Si también juegas con Dolphin, deja el disco original en `Roms/gc` y copia el de Dusklight; ocupa menos de 1 GB. Crea también la carpeta `data`, vacía.
+
+Las partidas van en `data` porque, si no, Dusklight las guarda en su memoria interna: no se pueden copiar y **se borran al desinstalarlo**.
+
+## Primer arranque
+
+1. Abre Dusklight y, si lo pide, dale acceso a todos los archivos.
+2. Pulsa **Select disc image** y elige `Dusklight/TwilightPrincess.rvz`.
+3. Ve a **Settings → Prelaunch → Data Folder → Change Data Folder**, entra en `Dusklight/data` y pulsa **Usar esta carpeta** y después **Permitir**.
+4. Cierra Dusklight y vuelve a abrirlo. Al arrancar mueve sus datos a `data`.
+
+La pestaña **Prelaunch** solo aparece en el menú principal de Dusklight. Si estás jugando, pulsa **Select** para abrir el menú de Dusklight y usa **Settings → Interface → Restart to Main Menu**.
+
+:::caution[Si la pantalla se queda en negro]
+En nuestra Thor, al volver de cualquiera de los dos selectores, la pantalla se quedó en negro. Ciérralo desde las apps recientes y ábrelo de nuevo.
+
+- **La carpeta de datos** sí se guarda: al reabrirlo, los datos ya están en `data`.
+- **El disco** no se guardaba. Lo resolvimos abriéndolo una vez desde el ordenador, con [ADB](https://developer.android.com/tools/adb) y la depuración USB activada, pasándole la ruta del disco:
+
+```bash
+adb shell "am start -n dev.twilitrealm.dusk/.DuskLauncherActivity --es dusk_args '--dvd /storage/XXXX-XXXX/Dusklight/TwilightPrincess.rvz'"
+```
+
+`XXXX-XXXX` es el nombre de tu tarjeta; lo ves con `adb shell ls /storage`. Después, Dusklight recuerda el disco y basta con su icono.
+:::
+
+## La pantalla de abajo
+
+- Tiene dos estilos, que se cambian en cualquier momento en los ajustes: **Wii U**, más limpio, y **3DS**, con todo a mano como en los remakes de Ocarina of Time y Majora's Mask.
+- El mapa se mueve arrastrando y se amplía con dos dedos.
+- Puedes equipar objetos tocándolos, y tienes dos huecos más para objetos como las botas de hierro.
+- Un botón cambia entre Link y la forma de lobo.
+- Durante las escenas se oscurece a la vez que la de arriba. Es normal.

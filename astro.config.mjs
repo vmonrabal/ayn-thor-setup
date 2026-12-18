@@ -39,6 +39,7 @@ export default defineConfig({
 				{ ...menu('bios'), items: ['bios/general', 'bios/retroarch', 'bios/emuladores'] },
 				{ label: 'Frontends', items: ['es-de', 'imagenes', 'companion', 'cocoon'] },
 				{ ...menu('juegos'), slug: 'juegos' },
+				'dusklight',
 				'claude',
 				{ ...menu('ayuda'), items: ['problemas', 'creditos'] },
 			],
